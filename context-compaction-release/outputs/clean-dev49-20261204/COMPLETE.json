@@ -1,0 +1,8 @@
+{
+  "questions": 49,
+  "conditions": 10,
+  "results_sha256": "71e649f0c2bc73f83e6ba147aef807333d7390008dfda438561f82ce3b0d8018",
+  "seconds_this_invocation": 3010.358484096825,
+  "protected_inputs_unchanged": true,
+  "api_calls": 0
+}

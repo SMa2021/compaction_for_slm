@@ -1,0 +1,9 @@
+{
+  "text": "### Objective\nCompute the sum of values $F(A[i])$ for a range $[X, Y]$ modulo $10^9 + 7$, and support point updates to the array $A$.\n\n### Function Definition\n$F(x) = \\sum_{i=1}^{x} \\text{GCD}(i, x)$\n\n### Input Format\n1. Integer $N$ (size of array).\n2. $N$ space-separated integers representing the initial array $A$.\n3. Integer $Q$ (number of queries).\n4. $Q$ lines, each containing a query:\n   - `C X Y`: Compute sum of $F(A[i])$ for $X \\le i \\le Y$.\n   - `U X Y`: Update $A[X] = Y$.\n\n### Output Format\n- For type `C` queries, output the computed sum modulo $10^9 + 7$.\n\n### Constraints\n- $1 \\le N \\le 10^6$\n- $1 \\le Q \\le 10^5$\n- $1 \\le A_i \\le 5 \\times 10^5$\n- For Update: $1 \\le X \\le N$, $1 \\le Y \\le 5 \\times 10^5$\n- For Compute: $1 \\le X \\le Y \\le N$\n\n### Edge Cases\n- Range $[X, Y]$ where $X = Y$.\n- Array updates changing values within the maximum constraint ($5 \\times 10^5$).\n- Large number of queries ($10^5$) on a large array ($10^6$).\n\n### Useful Examples\n- $F(3) = \\text{GCD}(1, 3) + \\text{GCD}(2, 3) + \\text{GCD}(3, 3) = 1 + 1 + 3 = 5$.\n- $F(4) = \\text{GCD}(1, 4) + \\text{GCD}(2, 4) + \\text{GCD}(3, 4) + \\text{GCD}(4, 4) = 1 + 2 + 1 + 4 = 8$.\n- Query `C 1 2` on array `[3, 4, 3]` returns $F(3) + F(4) = 5 + 8 = 13$.\n- Query `U 1 4` updates the first element to 4.\n- Query `C 1 3` after update returns $F(4) + F(4) + F(3) = 8 + 8 + 5 = 21$.\n",
+  "prefix_sha256": "f7b5c75698cebb920e8d95a5cca0b5dda7a87d80408eb7e5ac460a0fbbf5b0b3",
+  "input_tokens": 792,
+  "output_tokens": 603,
+  "seconds": 27.45133317820728,
+  "hit_limit": false,
+  "seed": 20261125
+}

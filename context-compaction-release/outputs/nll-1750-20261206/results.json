@@ -1,0 +1,770 @@
+{
+  "sources": 1750,
+  "evaluations": [
+    {
+      "sources": 1500,
+      "policy": "ac88fbaa7430a515a36025be951e432491987e55da3a917d07712ece31fd6b98",
+      "dev49": {
+        "memory_rag512": {
+          "all": {
+            "questions": 49,
+            "final_answer_ppl": 6.454132758877874,
+            "hop_average_ppl": 3.6369329924910456,
+            "f1": 36.135668842435756,
+            "em": 20.408163265306122,
+            "mean_evidence_tokens": 1255.8163265306123,
+            "mean_source_tokens": 2801.918367346939,
+            "mean_memory_tokens": 743.8571428571429,
+            "mean_retrieval_tokens": 511.9591836734694,
+            "aggregate_evidence_reduction": 0.5518012440456247,
+            "mean_reader_generation_tokens": 1344.938775510204,
+            "mean_single_question_writer_and_reader_generation_tokens": 5142.816326530612,
+            "memory_failures": 1,
+            "answer_limit_hits": 0
+          },
+          "by_hop": {
+            "2": {
+              "questions": 46,
+              "final_answer_ppl": 6.623841603873008,
+              "hop_average_ppl": 3.6114532937438644,
+              "f1": 34.03010033444816,
+              "em": 17.391304347826086,
+              "mean_evidence_tokens": 1262.2826086956522,
+              "mean_source_tokens": 2865.4565217391305,
+              "mean_memory_tokens": 750.3260869565217,
+              "mean_retrieval_tokens": 511.95652173913044,
+              "aggregate_evidence_reduction": 0.5594828959646767,
+              "mean_reader_generation_tokens": 1350.3260869565217,
+              "mean_single_question_writer_and_reader_generation_tokens": 5229.108695652174,
+              "memory_failures": 1,
+              "answer_limit_hits": 0
+            },
+            "3": {
+              "questions": 3,
+              "final_answer_ppl": 4.33510762201356,
+              "hop_average_ppl": 4.050909311663997,
+              "f1": 68.42105263157895,
+              "em": 66.66666666666666,
+              "mean_evidence_tokens": 1156.6666666666667,
+              "mean_source_tokens": 1827.6666666666667,
+              "mean_memory_tokens": 644.6666666666666,
+              "mean_retrieval_tokens": 512,
+              "aggregate_evidence_reduction": 0.36713478022980117,
+              "mean_reader_generation_tokens": 1262.3333333333333,
+              "mean_single_question_writer_and_reader_generation_tokens": 3819.6666666666665,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            }
+          }
+        },
+        "matched_rag": {
+          "all": {
+            "questions": 49,
+            "final_answer_ppl": 6.200528560553229,
+            "hop_average_ppl": 3.7080821576515994,
+            "f1": 30.223517978620016,
+            "em": 18.367346938775512,
+            "mean_evidence_tokens": 1255.734693877551,
+            "mean_source_tokens": 2801.918367346939,
+            "mean_memory_tokens": 0,
+            "mean_retrieval_tokens": 1255.734693877551,
+            "aggregate_evidence_reduction": 0.5518303786035806,
+            "mean_reader_generation_tokens": 1342.6734693877552,
+            "mean_single_question_writer_and_reader_generation_tokens": 1342.6734693877552,
+            "memory_failures": 0,
+            "answer_limit_hits": 0
+          },
+          "by_hop": {
+            "2": {
+              "questions": 46,
+              "final_answer_ppl": 6.576996221485763,
+              "hop_average_ppl": 3.7917641477304174,
+              "f1": 30.020703933747413,
+              "em": 17.391304347826086,
+              "mean_evidence_tokens": 1262.195652173913,
+              "mean_source_tokens": 2865.4565217391305,
+              "mean_memory_tokens": 0,
+              "mean_retrieval_tokens": 1262.195652173913,
+              "aggregate_evidence_reduction": 0.5595132424456228,
+              "mean_reader_generation_tokens": 1349,
+              "mean_single_question_writer_and_reader_generation_tokens": 1349,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            },
+            "3": {
+              "questions": 3,
+              "final_answer_ppl": 2.5113806913034846,
+              "hop_average_ppl": 2.6335354787347565,
+              "f1": 33.33333333333333,
+              "em": 33.33333333333333,
+              "mean_evidence_tokens": 1156.6666666666667,
+              "mean_source_tokens": 1827.6666666666667,
+              "mean_memory_tokens": 0,
+              "mean_retrieval_tokens": 1156.6666666666667,
+              "aggregate_evidence_reduction": 0.36713478022980117,
+              "mean_reader_generation_tokens": 1245.6666666666667,
+              "mean_single_question_writer_and_reader_generation_tokens": 1245.6666666666667,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            }
+          }
+        }
+      },
+      "paired_dev49": {
+        "minus_matched_rag": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.0400861233139153,
+            "cluster_bootstrap_95pct": [
+              -0.48970803716570466,
+              0.30911780693537855
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.01937406232777825,
+            "cluster_bootstrap_95pct": [
+              -0.34214856639300706,
+              0.1433036619877115
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 5.912150863815739,
+            "cluster_bootstrap_95pct": [
+              -5.482295482295483,
+              16.915365336417967
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 0.08163265306122448,
+            "cluster_bootstrap_95pct": [
+              0.021739130434782608,
+              0.1702127659574468
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.040900416125495
+        },
+        "minus_nll750": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": -0.008665169153337173,
+            "cluster_bootstrap_95pct": [
+              -0.1913670066989174,
+              0.14263789979336056
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.011375998726295177,
+            "cluster_bootstrap_95pct": [
+              -0.07737945857282057,
+              0.12083669783702741
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -1.2531328320802009,
+            "cluster_bootstrap_95pct": [
+              -9.523809523809524,
+              2.1655701754385963
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 43.265306122448976,
+            "cluster_bootstrap_95pct": [
+              -59.88607594936709,
+              259.9736842105263
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 0.9913722652217949
+        },
+        "minus_nll1000": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.040293858164515924,
+            "cluster_bootstrap_95pct": [
+              -0.10918154255204807,
+              0.19720684030855243
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.07522481398600471,
+            "cluster_bootstrap_95pct": [
+              0.005495433528797754,
+              0.19321378151204646
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 1.1278195488721805,
+            "cluster_bootstrap_95pct": [
+              -7.823613086770981,
+              11.28654970760234
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 78.42857142857143,
+            "cluster_bootstrap_95pct": [
+              -15.887755102040817,
+              274.20512820512823
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.041116669878872
+        },
+        "minus_full_context": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.5981715243679309,
+            "cluster_bootstrap_95pct": [
+              0.12219264592962838,
+              0.9022933789437252
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.3199921730831945,
+            "cluster_bootstrap_95pct": [
+              0.040559332943693946,
+              0.4891190251474991
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -6.332747095367934,
+            "cluster_bootstrap_95pct": [
+              -18.51851851851852,
+              3.333333333333332
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": -1546.1020408163265,
+            "cluster_bootstrap_95pct": [
+              -2070.2972972972975,
+              -1037.5333333333333
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.8187901446755885
+        },
+        "minus_rag1024": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.009646595380102173,
+            "cluster_bootstrap_95pct": [
+              -0.5798542084117178,
+              0.2807571473836692
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.051883464988185704,
+            "cluster_bootstrap_95pct": [
+              -0.4410009169202239,
+              0.13412316728343418
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 0.7876834944504107,
+            "cluster_bootstrap_95pct": [
+              -13.333333333333334,
+              13.58715938783128
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 231.87755102040816,
+            "cluster_bootstrap_95pct": [
+              143.20634920634922,
+              397.27777777777777
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.009693273756382
+        },
+        "minus_rag512": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": -0.6422816200388802,
+            "cluster_bootstrap_95pct": [
+              -1.1373856766199744,
+              -0.31953848629273984
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.3217438936701734,
+            "cluster_bootstrap_95pct": [
+              -0.6165227944498497,
+              -0.12111272439838222
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 13.195381616434247,
+            "cluster_bootstrap_95pct": [
+              -2.329809566651672,
+              23.758865248226947
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 743.8571428571429,
+            "cluster_bootstrap_95pct": [
+              655.1587301587301,
+              909.3055555555555
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 0.5260907145255808
+        }
+      },
+      "paired_vs_previous": {
+        "questions": 49,
+        "passage_clusters": 27,
+        "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+        "final_nll": {
+          "left_minus_right": 0.07678430258906753,
+          "cluster_bootstrap_95pct": [
+            -0.1208352969077073,
+            0.19596109612672422
+          ]
+        },
+        "hop_nll": {
+          "left_minus_right": 0.10558047946050617,
+          "cluster_bootstrap_95pct": [
+            0.0022626997801468885,
+            0.21631829620533
+          ]
+        },
+        "f1_points": {
+          "left_minus_right": 0.787683494450412,
+          "cluster_bootstrap_95pct": [
+            -5.56469298245614,
+            8.721804511278195
+          ]
+        },
+        "evidence_tokens": {
+          "left_minus_right": 58.816326530612244,
+          "cluster_bootstrap_95pct": [
+            -60.85,
+            306.4054054054054
+          ]
+        },
+        "final_ppl_ratio_left_over_right": 1.0798091392358982
+      },
+      "previous_sources": 1250,
+      "fixed_probe": {
+        "pairs": 64,
+        "dpo_loss": 0.6769165857737974,
+        "weighted_dpo_loss": 0.547824745913049,
+        "reference_relative_accuracy": 0.578125,
+        "reference_relative_margin": 0.08612765073776245,
+        "by_signal": {
+          "length_overrides_nll_quality": {
+            "pairs": 4,
+            "dpo_loss": 0.6080459534655513,
+            "accuracy": 0.5
+          },
+          "nll_quality_and_cost_agree": {
+            "pairs": 59,
+            "dpo_loss": 0.6793374958400574,
+            "accuracy": 0.5932203389830508
+          },
+          "nll_tie_length_preference": {
+            "pairs": 1,
+            "dpo_loss": 0.8095654210974397,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "dev49_sha256": "57e7ed8666b86fcb80e2e0110e0b95c33a7552fbd727ba8c8c8d158ff8b516bc",
+      "fixed_probe_sha256": "54142c91251a67658822fb5ab6c090975d83a4dd99f61ca0d2b85f39138ab5f5",
+      "training": {
+        "seconds": 18066.255341873504,
+        "pairs": 246,
+        "updates": 63
+      }
+    },
+    {
+      "sources": 1750,
+      "policy": "d8e276349f50dcc697cf89a825744d291f53723543050edf7f4303dd458b2a2b",
+      "dev49": {
+        "memory_rag512": {
+          "all": {
+            "questions": 49,
+            "final_answer_ppl": 6.709722440035436,
+            "hop_average_ppl": 3.612931458931653,
+            "f1": 34.95925842864619,
+            "em": 20.408163265306122,
+            "mean_evidence_tokens": 1188.8979591836735,
+            "mean_source_tokens": 2801.918367346939,
+            "mean_memory_tokens": 676.9387755102041,
+            "mean_retrieval_tokens": 511.9591836734694,
+            "aggregate_evidence_reduction": 0.5756842979299897,
+            "mean_reader_generation_tokens": 1276.8979591836735,
+            "mean_single_question_writer_and_reader_generation_tokens": 4840.755102040816,
+            "memory_failures": 0,
+            "answer_limit_hits": 0
+          },
+          "by_hop": {
+            "2": {
+              "questions": 46,
+              "final_answer_ppl": 6.892754087372566,
+              "hop_average_ppl": 3.588621753088924,
+              "f1": 34.03010033444816,
+              "em": 19.565217391304348,
+              "mean_evidence_tokens": 1195.804347826087,
+              "mean_source_tokens": 2865.4565217391305,
+              "mean_memory_tokens": 683.8478260869565,
+              "mean_retrieval_tokens": 511.95652173913044,
+              "aggregate_evidence_reduction": 0.5826827806480491,
+              "mean_reader_generation_tokens": 1283.4130434782608,
+              "mean_single_question_writer_and_reader_generation_tokens": 4917.717391304348,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            },
+            "3": {
+              "questions": 3,
+              "final_answer_ppl": 4.441043623402301,
+              "hop_average_ppl": 4.006984176484961,
+              "f1": 49.2063492063492,
+              "em": 33.33333333333333,
+              "mean_evidence_tokens": 1083,
+              "mean_source_tokens": 1827.6666666666667,
+              "mean_memory_tokens": 571,
+              "mean_retrieval_tokens": 512,
+              "aggregate_evidence_reduction": 0.40744118183476197,
+              "mean_reader_generation_tokens": 1177,
+              "mean_single_question_writer_and_reader_generation_tokens": 3660.6666666666665,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            }
+          }
+        },
+        "matched_rag": {
+          "all": {
+            "questions": 49,
+            "final_answer_ppl": 5.809395547336989,
+            "hop_average_ppl": 3.5385418377276223,
+            "f1": 34.32757718472004,
+            "em": 18.367346938775512,
+            "mean_evidence_tokens": 1188.8163265306123,
+            "mean_source_tokens": 2801.918367346939,
+            "mean_memory_tokens": 0,
+            "mean_retrieval_tokens": 1188.8163265306123,
+            "aggregate_evidence_reduction": 0.5757134324879456,
+            "mean_reader_generation_tokens": 1275.4897959183672,
+            "mean_single_question_writer_and_reader_generation_tokens": 1275.4897959183672,
+            "memory_failures": 0,
+            "answer_limit_hits": 0
+          },
+          "by_hop": {
+            "2": {
+              "questions": 46,
+              "final_answer_ppl": 6.144988238826795,
+              "hop_average_ppl": 3.6444840748567677,
+              "f1": 32.21850613154961,
+              "em": 15.217391304347828,
+              "mean_evidence_tokens": 1195.7391304347825,
+              "mean_source_tokens": 2865.4565217391305,
+              "mean_memory_tokens": 0,
+              "mean_retrieval_tokens": 1195.7391304347825,
+              "aggregate_evidence_reduction": 0.5827055405087588,
+              "mean_reader_generation_tokens": 1282.2826086956522,
+              "mean_single_question_writer_and_reader_generation_tokens": 1282.2826086956522,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            },
+            "3": {
+              "questions": 3,
+              "final_answer_ppl": 2.4555528402117046,
+              "hop_average_ppl": 2.2510126231492253,
+              "f1": 66.66666666666666,
+              "em": 66.66666666666666,
+              "mean_evidence_tokens": 1082.6666666666667,
+              "mean_source_tokens": 1827.6666666666667,
+              "mean_memory_tokens": 0,
+              "mean_retrieval_tokens": 1082.6666666666667,
+              "aggregate_evidence_reduction": 0.40762356374247677,
+              "mean_reader_generation_tokens": 1171.3333333333333,
+              "mean_single_question_writer_and_reader_generation_tokens": 1171.3333333333333,
+              "memory_failures": 0,
+              "answer_limit_hits": 0
+            }
+          }
+        }
+      },
+      "paired_dev49": {
+        "minus_matched_rag": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.1440810561579253,
+            "cluster_bootstrap_95pct": [
+              -0.3589687939377984,
+              0.39075160144352256
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.020804749264220625,
+            "cluster_bootstrap_95pct": [
+              -0.32320033018509603,
+              0.17860489354343845
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 0.6316812439261413,
+            "cluster_bootstrap_95pct": [
+              -7.380952380952382,
+              14.814814814814815
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 0.08163265306122448,
+            "cluster_bootstrap_95pct": [
+              0.0,
+              0.21621621621621623
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.1549777227875546
+        },
+        "minus_nll750": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.03017175241992249,
+            "cluster_bootstrap_95pct": [
+              -0.11323263570214764,
+              0.17221411073854728
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.004754738037095006,
+            "cluster_bootstrap_95pct": [
+              -0.08305976060868328,
+              0.0824456854328061
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -2.4295432458697763,
+            "cluster_bootstrap_95pct": [
+              -8.70748299319728,
+              5.303030303030304
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": -23.653061224489797,
+            "cluster_bootstrap_95pct": [
+              -62.6375,
+              47.45161290322581
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.030631532212848
+        },
+        "minus_nll1000": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.07913077973777559,
+            "cluster_bootstrap_95pct": [
+              -0.04308697448969959,
+              0.21146722120671146
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.06860355329680454,
+            "cluster_bootstrap_95pct": [
+              -0.0212339780895642,
+              0.1912867379099246
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -0.04859086491739507,
+            "cluster_bootstrap_95pct": [
+              -7.529761904761903,
+              13.978494623655916
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 11.510204081632653,
+            "cluster_bootstrap_95pct": [
+              -17.346153846153847,
+              53.3
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.0823458617228323
+        },
+        "minus_full_context": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.6370084459411905,
+            "cluster_bootstrap_95pct": [
+              0.11235804986108533,
+              0.9628039479817111
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.31337091239399434,
+            "cluster_bootstrap_95pct": [
+              0.015145143742214841,
+              0.4876190567897577
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -7.509157509157509,
+            "cluster_bootstrap_95pct": [
+              -16.539115646258505,
+              4.993894993894994
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": -1613.0204081632653,
+            "cluster_bootstrap_95pct": [
+              -2297.657894736842,
+              -1099.5806451612902
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.89081593195595
+        },
+        "minus_rag1024": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": 0.04848351695336184,
+            "cluster_bootstrap_95pct": [
+              -0.5721168660028423,
+              0.3377228381877972
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.05850472567738587,
+            "cluster_bootstrap_95pct": [
+              -0.4675319029962679,
+              0.1306671244323314
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": -0.38872691933916476,
+            "cluster_bootstrap_95pct": [
+              -11.428571428571429,
+              14.814814814814815
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 164.9591836734694,
+            "cluster_bootstrap_95pct": [
+              107.07142857142857,
+              221.2295081967213
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.049678069785151
+        },
+        "minus_rag512": {
+          "questions": 49,
+          "passage_clusters": 27,
+          "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+          "final_nll": {
+            "left_minus_right": -0.6034446984656205,
+            "cluster_bootstrap_95pct": [
+              -1.1160339144240508,
+              -0.2754823630413524
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.3283651543593735,
+            "cluster_bootstrap_95pct": [
+              -0.6644805292916021,
+              -0.09861582527134052
+            ]
+          },
+          "f1_points": {
+            "left_minus_right": 12.018971202644671,
+            "cluster_bootstrap_95pct": [
+              0.30250030250030235,
+              23.846153846153847
+            ]
+          },
+          "evidence_tokens": {
+            "left_minus_right": 676.9387755102041,
+            "cluster_bootstrap_95pct": [
+              619.09375,
+              733.1967213114754
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 0.5469243978427683
+        }
+      },
+      "paired_vs_previous": {
+        "questions": 49,
+        "passage_clusters": 27,
+        "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+        "final_nll": {
+          "left_minus_right": 0.03883692157325966,
+          "cluster_bootstrap_95pct": [
+            -0.056499111865155605,
+            0.14410138004286974
+          ]
+        },
+        "hop_nll": {
+          "left_minus_right": -0.006621260689200168,
+          "cluster_bootstrap_95pct": [
+            -0.10613016505289459,
+            0.0629988297604986
+          ]
+        },
+        "f1_points": {
+          "left_minus_right": -1.1764104137895754,
+          "cluster_bootstrap_95pct": [
+            -8.311100331473845,
+            12.222222222222223
+          ]
+        },
+        "evidence_tokens": {
+          "left_minus_right": -66.91836734693878,
+          "cluster_bootstrap_95pct": [
+            -236.54054054054055,
+            13.10126582278481
+          ]
+        },
+        "final_ppl_ratio_left_over_right": 1.0396009333408878
+      },
+      "previous_sources": 1500,
+      "fixed_probe": {
+        "pairs": 64,
+        "dpo_loss": 0.6769185193721033,
+        "weighted_dpo_loss": 0.5547500664103814,
+        "reference_relative_accuracy": 0.515625,
+        "reference_relative_margin": 0.07433061599731446,
+        "by_signal": {
+          "length_overrides_nll_quality": {
+            "pairs": 4,
+            "dpo_loss": 0.6318794922149825,
+            "accuracy": 0.5
+          },
+          "nll_quality_and_cost_agree": {
+            "pairs": 59,
+            "dpo_loss": 0.6777978954999806,
+            "accuracy": 0.5254237288135594
+          },
+          "nll_tie_length_preference": {
+            "pairs": 1,
+            "dpo_loss": 0.8051914364558311,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "dev49_sha256": "425ff72e9a5b57ee7639ea27989c002e2a8102bdec1b1b68d4f4e9912c58ee34",
+      "fixed_probe_sha256": "552c4e286aeb26e12230abdebabf8f001078af9744ea753cb283b7965e124f3b",
+      "training": {
+        "seconds": 17982.182117230725,
+        "pairs": 248,
+        "updates": 63
+      }
+    }
+  ],
+  "api_calls": 0
+}

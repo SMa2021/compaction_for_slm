@@ -1,0 +1,10 @@
+{
+  "valid_partial": true,
+  "complete": true,
+  "predictions": 6084,
+  "likelihoods": 6552,
+  "memories": 264,
+  "input_hashes_unchanged": true,
+  "question_coverage_exact_so_far": true,
+  "no_demo_evaluation_overlap": true
+}

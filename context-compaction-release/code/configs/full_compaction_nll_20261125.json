@@ -1,0 +1,8 @@
+{
+  "dataset": "artifacts/full-compaction-20261125/data.json",
+  "output": "artifacts/full-compaction-20261125/nll",
+  "arm": "nll",
+  "provider": "local",
+  "lambdas": {"judge": 0.0, "nll": 0.0},
+  "nll_length_price": 0.1
+}

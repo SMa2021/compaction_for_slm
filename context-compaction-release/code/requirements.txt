@@ -1,0 +1,9 @@
+# Resolve in an isolated GPU environment; each run saves pip freeze.
+torch>=2.7,<3
+transformers>=5.2,<6
+accelerate>=1.5,<2
+bitsandbytes>=0.49,<1
+peft>=0.18,<1
+gdown>=5.2,<6
+# Optional DeltaNet acceleration selected after measuring the reference path.
+flash-linear-attention==0.6.0

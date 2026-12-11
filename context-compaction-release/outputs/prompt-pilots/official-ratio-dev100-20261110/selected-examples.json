@@ -1,0 +1,30 @@
+[
+  {
+    "id": "3hop2__9988_73205_70784",
+    "selection": "first fixed-order example"
+  },
+  {
+    "id": "3hop1__63037_567566_84283",
+    "selection": "first fixed-order example"
+  },
+  {
+    "id": "2hop__697790_864352",
+    "selection": "first fixed-order example"
+  },
+  {
+    "id": "3hop1__9285_5188_86687",
+    "selection": "ratio gains a reference match"
+  },
+  {
+    "id": "2hop__275891_55984",
+    "selection": "ratio loses a reference match"
+  },
+  {
+    "id": "2hop__175168_110222",
+    "selection": "first rejected official-format output"
+  },
+  {
+    "id": "2hop__17455_21567",
+    "selection": "first capped generation"
+  }
+]

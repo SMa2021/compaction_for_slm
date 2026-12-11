@@ -1,0 +1,12 @@
+{
+  "dataset": "artifacts/full-compaction-20261125/data.json",
+  "output": "artifacts/full-compaction-20261125/gpt",
+  "arm": "gpt",
+  "provider": "openai",
+  "api_model": "gpt-6-luna",
+  "lambdas": {"judge": 1.0, "nll": 0.0},
+  "api_prior_ledgers": [
+    "artifacts/judge-openai-gpt6luna-lambda75-20261124/run/api-ledger.json",
+    "artifacts/judge-openai-tieshorter-20261124/run/api-ledger.json"
+  ]
+}

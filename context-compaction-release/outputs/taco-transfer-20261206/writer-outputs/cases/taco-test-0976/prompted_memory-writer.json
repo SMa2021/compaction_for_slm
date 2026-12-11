@@ -1,0 +1,9 @@
+{
+  "text": "### Objective\nFind the minimum cost to create at most one tunnel between two land cells such that Alice can travel from her starting land cell $(r_1, c_1)$ to her destination land cell $(r_2, c_2)$. If travel is possible without a tunnel, the cost is 0.\n\n### Input Format\n1.  Integer $n$ ($1 \\leq n \\leq 50$): grid size.\n2.  Integers $r_1, c_1$ ($1 \\leq r_1, c_1 \\leq n$): Alice's starting cell.\n3.  Integers $r_2, c_2$ ($1 \\leq r_2, c_2 \\leq n$): Alice's destination cell.\n4.  $n$ lines, each containing a string of $n$ characters:\n    *   '0' represents land.\n    *   '1' represents water.\n*   Guarantee: $(r_1, c_1)$ and $(r_2, c_2)$ are land ('0').\n\n### Output Format\nPrint a single integer representing the minimum cost.\n\n### Cost Calculation\nThe cost of creating a tunnel between land cells $(r_s, c_s)$ and $(r_t, c_t)$ is:\n$(r_s - r_t)^2 + (c_s - c_t)^2$\n\n### Constraints & Edge Cases\n*   Alice moves only on land cells in four directions (up, down, left, right).\n*   A tunnel connects two land cells directly, bypassing water or distance.\n*   At most one tunnel can be created.\n*   If $(r_1, c_1)$ and $(r_2, c_2)$ are already connected via land paths, the cost is 0.\n*   Otherwise, the solution involves finding a path from $(r_1, c_1)$ to some land cell $S$, a path from some land cell $T$ to $(r_2, c_2)$, and a tunnel between $S$ and $T$ such that the total cost is minimized.\n\n### Examples\n\n**Example 1**\nInput:\n```\n5\n1 1\n5 5\n00001\n11111\n00111\n00110\n00110\n```\nOutput:\n`10`\n*Note: Optimal tunnel connects $(1, 4)$ and $(4, 5)$.*\n\n**Example 2**\nInput:\n```\n3\n1 3\n3 1\n010\n101\n010\n```\nOutput:\n`8`\n*Note: Optimal tunnel connects $(1, 3)$ and $(3, 1)$.*\n",
+  "prefix_sha256": "725c43087594a387c4f943c236f629971cdc69025be2edfbc1af35527d9b2317",
+  "input_tokens": 958,
+  "output_tokens": 613,
+  "seconds": 17.75443434296176,
+  "hit_limit": false,
+  "seed": 20261125
+}

@@ -1,0 +1,22 @@
+{
+  "nll1250": {
+    "policy_sha256": "dd59c35c63a92c2553bb65b8c68a53ddfa5fe861a00458fcaf58bc7766ac012a",
+    "file_sha256": "42aa3902559ab3dba24d3f75637728f0b067d250d2ea755d83cfbaf58c86166f",
+    "parameters": 8116224
+  },
+  "nll1750": {
+    "policy_sha256": "d8e276349f50dcc697cf89a825744d291f53723543050edf7f4303dd458b2a2b",
+    "file_sha256": "543e40d0a0499932ce4f1b333880555a7ef20b01002451a784bc19f407d53f7c",
+    "parameters": 8116224
+  },
+  "gpt1000": {
+    "policy_sha256": "a9ba43598d9d4ae9f6174394690277912444b3232208a7a1e1a2cd44f328b681",
+    "file_sha256": "f1970d1b13d7f4a0ef9908544f3f0179a0b8306b7c07b4d2934636b1706e2087",
+    "parameters": 8116224
+  },
+  "qwen1500": {
+    "policy_sha256": "51924bbe78e4480d1047ad5d0083b89ec9dceb8f35e77f811a9f338eb78a195e",
+    "file_sha256": "b6bc32ee314fa20fd90bc596ea4efefadeea7c22d848b2202b4da866e57708ac",
+    "parameters": 8116224
+  }
+}

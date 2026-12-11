@@ -1,0 +1,920 @@
+{
+  "500": {
+    "qwen": {
+      "with_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 3.846894757550957,
+          "hop_average_ppl": 3.0622804686874154,
+          "f1": 48.70119313054096,
+          "em": 42.1875,
+          "mean_memory_tokens": 1160.59375,
+          "mean_memory_source_ratio": 0.43796312070998406,
+          "failures": 1
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.286093898208995,
+            "hop_average_ppl": 2.2739018795934616,
+            "f1": 50.0,
+            "em": 50.0,
+            "mean_memory_tokens": 1158.3125,
+            "mean_memory_source_ratio": 0.36548956648041475,
+            "failures": 1
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 4.575610543173344,
+            "hop_average_ppl": 3.381707538885968,
+            "f1": 48.26825750738794,
+            "em": 39.58333333333333,
+            "mean_memory_tokens": 1161.3541666666667,
+            "mean_memory_source_ratio": 0.4621209721198405,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 4.056540323551675,
+            "hop_average_ppl": 3.534203819386138,
+            "f1": 49.63480561306648,
+            "em": 41.66666666666667,
+            "mean_memory_tokens": 1180.5416666666667,
+            "mean_memory_source_ratio": 0.4768332841013846,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 2.709158218914634,
+            "hop_average_ppl": 2.1771432708638776,
+            "f1": 54.395604395604394,
+            "em": 47.61904761904761,
+            "mean_memory_tokens": 1192.1904761904761,
+            "mean_memory_source_ratio": 0.43852882967642537,
+            "failures": 0
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 5.300357847504251,
+            "hop_average_ppl": 3.7253851120085275,
+            "f1": 41.228070175438596,
+            "em": 36.84210526315789,
+            "mean_memory_tokens": 1100.4736842105262,
+            "mean_memory_source_ratio": 0.38823870967372726,
+            "failures": 1
+          }
+        }
+      },
+      "without_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 4.162380051337483,
+          "hop_average_ppl": 3.37096810426917,
+          "f1": 47.2532242063492,
+          "em": 39.0625,
+          "mean_memory_tokens": 1224.921875,
+          "mean_memory_source_ratio": 0.4593231459846438,
+          "failures": 0
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.641311891007995,
+            "hop_average_ppl": 2.658870822470896,
+            "f1": 47.91666666666667,
+            "em": 37.5,
+            "mean_memory_tokens": 1282.1875,
+            "mean_memory_source_ratio": 0.40071638153674827,
+            "failures": 0
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 4.8437577323790695,
+            "hop_average_ppl": 3.6484391862363554,
+            "f1": 47.03207671957672,
+            "em": 39.58333333333333,
+            "mean_memory_tokens": 1205.8333333333333,
+            "mean_memory_source_ratio": 0.4788587341339423,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 6.90125749526136,
+            "hop_average_ppl": 5.04839634615102,
+            "f1": 43.716931216931215,
+            "em": 33.33333333333333,
+            "mean_memory_tokens": 1079.7083333333333,
+            "mean_memory_source_ratio": 0.4398011491530272,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 2.4558408359878787,
+            "hop_average_ppl": 2.1743203620042557,
+            "f1": 47.22222222222222,
+            "em": 38.095238095238095,
+            "mean_memory_tokens": 1334.6666666666667,
+            "mean_memory_source_ratio": 0.4880616275899098,
+            "failures": 0
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 3.937594451419877,
+            "hop_average_ppl": 3.286054440499137,
+            "f1": 51.75438596491229,
+            "em": 47.368421052631575,
+            "mean_memory_tokens": 1287.0526315789473,
+            "mean_memory_source_ratio": 0.45221892547139186,
+            "failures": 0
+          }
+        }
+      },
+      "paired_without_minus_with": {
+        "all": {
+          "final_nll": {
+            "left_minus_right": 0.07882077201811868,
+            "cluster_bootstrap_95pct": [
+              -0.15300222295604557,
+              0.30868020146999875
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.09604008479872028,
+            "cluster_bootstrap_95pct": [
+              -0.025932590793093693,
+              0.24038555158000768
+            ]
+          },
+          "f1": {
+            "left_minus_right": -1.4479689241917506,
+            "cluster_bootstrap_95pct": [
+              -10.923957996188012,
+              8.193108974358974
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.021360025274659748,
+            "cluster_bootstrap_95pct": [
+              -0.01704093691832687,
+              0.06123090114855666
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.0820103781542942
+        },
+        "legacy16": {
+          "final_nll": {
+            "left_minus_right": 0.14443108228123963,
+            "cluster_bootstrap_95pct": [
+              -0.09670264422737003,
+              0.4096876986756447
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.15640428425441705,
+            "cluster_bootstrap_95pct": [
+              -0.08602475156367288,
+              0.5032277510462442
+            ]
+          },
+          "f1": {
+            "left_minus_right": -2.083333333333334,
+            "cluster_bootstrap_95pct": [
+              -31.25,
+              26.190476190476186
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.035226815056333516,
+            "cluster_bootstrap_95pct": [
+              -0.07118668301259148,
+              0.14198832732883573
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.1553820659235783
+        },
+        "fresh48": {
+          "final_nll": {
+            "left_minus_right": 0.05695066859707837,
+            "cluster_bootstrap_95pct": [
+              -0.23902113503428074,
+              0.34622283953031135
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.0759186849801547,
+            "cluster_bootstrap_95pct": [
+              -0.06207323301757742,
+              0.22888868090409828
+            ]
+          },
+          "f1": {
+            "left_minus_right": -1.2361807878112228,
+            "cluster_bootstrap_95pct": [
+              -9.895833333333334,
+              7.6046311780007425
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.016737762014101824,
+            "cluster_bootstrap_95pct": [
+              -0.01811556517864904,
+              0.051045941577434126
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.0586035867073067
+        }
+      }
+    },
+    "gpt": {
+      "with_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 3.3295093727791367,
+          "hop_average_ppl": 3.0459404506653995,
+          "f1": 49.00310325743201,
+          "em": 39.0625,
+          "mean_memory_tokens": 1135.8125,
+          "mean_memory_source_ratio": 0.432494498654113,
+          "failures": 1
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.0171273631675666,
+            "hop_average_ppl": 2.1323504151649706,
+            "f1": 56.25,
+            "em": 50.0,
+            "mean_memory_tokens": 1026.125,
+            "mean_memory_source_ratio": 0.3241725872510882,
+            "failures": 1
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 3.934859369683688,
+            "hop_average_ppl": 3.4303809580027083,
+            "f1": 46.58747100990934,
+            "em": 35.41666666666667,
+            "mean_memory_tokens": 1172.375,
+            "mean_memory_source_ratio": 0.4686018024551213,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 3.946588291393076,
+            "hop_average_ppl": 3.4859689430081944,
+            "f1": 49.68637992831541,
+            "em": 37.5,
+            "mean_memory_tokens": 1115.0833333333333,
+            "mean_memory_source_ratio": 0.45306289620355017,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 2.227592312006732,
+            "hop_average_ppl": 2.214104505072263,
+            "f1": 52.875816993464056,
+            "em": 42.857142857142854,
+            "mean_memory_tokens": 1169.4285714285713,
+            "mean_memory_source_ratio": 0.43269895349299486,
+            "failures": 0
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 4.188170036827536,
+            "hop_average_ppl": 3.654284777530766,
+            "f1": 43.859649122807014,
+            "em": 36.84210526315789,
+            "mean_memory_tokens": 1124.842105263158,
+            "mean_memory_source_ratio": 0.40628738850658613,
+            "failures": 1
+          }
+        }
+      },
+      "without_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 3.9724127451478832,
+          "hop_average_ppl": 3.3783600866019237,
+          "f1": 45.92470760233918,
+          "em": 39.0625,
+          "mean_memory_tokens": 1190.796875,
+          "mean_memory_source_ratio": 0.4444043631213971,
+          "failures": 1
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.7929656713145614,
+            "hop_average_ppl": 2.6817054908311024,
+            "f1": 43.75,
+            "em": 37.5,
+            "mean_memory_tokens": 1121.25,
+            "mean_memory_source_ratio": 0.35044103387683817,
+            "failures": 1
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 4.467356622055707,
+            "hop_average_ppl": 3.648694955683244,
+            "f1": 46.64961013645224,
+            "em": 39.58333333333333,
+            "mean_memory_tokens": 1213.9791666666667,
+            "mean_memory_source_ratio": 0.47572547286958344,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 5.730625769529665,
+            "hop_average_ppl": 4.466060424577297,
+            "f1": 45.78460038986355,
+            "em": 37.5,
+            "mean_memory_tokens": 1029.8333333333333,
+            "mean_memory_source_ratio": 0.41552394037254303,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 3.142219572937687,
+            "hop_average_ppl": 2.3863561056845204,
+            "f1": 45.572263993316625,
+            "em": 38.095238095238095,
+            "mean_memory_tokens": 1139.5714285714287,
+            "mean_memory_source_ratio": 0.4172504547671683,
+            "failures": 1
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 3.2401209342606685,
+            "hop_average_ppl": 3.486984125555764,
+            "f1": 46.49122807017544,
+            "em": 42.10526315789473,
+            "mean_memory_tokens": 1450.7368421052631,
+            "mean_memory_source_ratio": 0.5108971116167288,
+            "failures": 0
+          }
+        }
+      },
+      "paired_without_minus_with": {
+        "all": {
+          "final_nll": {
+            "left_minus_right": 0.17654869683137314,
+            "cluster_bootstrap_95pct": [
+              -0.05097505482830227,
+              0.4451710485435771
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.10358070600708132,
+            "cluster_bootstrap_95pct": [
+              -0.030667482651128692,
+              0.2515916880244842
+            ]
+          },
+          "f1": {
+            "left_minus_right": -3.078395655092824,
+            "cluster_bootstrap_95pct": [
+              -10.811441541766312,
+              4.9800497448554975
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.0119098644672841,
+            "cluster_bootstrap_95pct": [
+              -0.03983411262895962,
+              0.06830800347195094
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.1930925251704927
+        },
+        "legacy16": {
+          "final_nll": {
+            "left_minus_right": 0.3254295940842158,
+            "cluster_bootstrap_95pct": [
+              0.07024653452256369,
+              0.6120301375431674
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.2292281166649835,
+            "cluster_bootstrap_95pct": [
+              0.0262873409609327,
+              0.5058845156249553
+            ]
+          },
+          "f1": {
+            "left_minus_right": -12.5,
+            "cluster_bootstrap_95pct": [
+              -31.25,
+              0.0
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.026268446625749932,
+            "cluster_bootstrap_95pct": [
+              -0.11443374483588116,
+              0.1559863600355577
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.3846253450891015
+        },
+        "fresh48": {
+          "final_nll": {
+            "left_minus_right": 0.1269217310804256,
+            "cluster_bootstrap_95pct": [
+              -0.16344545739254657,
+              0.47382655946128854
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.061698235787780595,
+            "cluster_bootstrap_95pct": [
+              -0.09581201444894376,
+              0.25404933435422045
+            ]
+          },
+          "f1": {
+            "left_minus_right": 0.06213912654290158,
+            "cluster_bootstrap_95pct": [
+              -8.878631390303717,
+              8.856715436599087
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.007123670414462157,
+            "cluster_bootstrap_95pct": [
+              -0.044888508153268294,
+              0.0677885278133298
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.1353281533959434
+        }
+      }
+    },
+    "nll": {
+      "with_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 4.404103596629739,
+          "hop_average_ppl": 3.5150744050607683,
+          "f1": 45.69160280508965,
+          "em": 39.0625,
+          "mean_memory_tokens": 840.6875,
+          "mean_memory_source_ratio": 0.3193768688009139,
+          "failures": 2
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.426161434081155,
+            "hop_average_ppl": 2.407466044443149,
+            "f1": 37.5,
+            "em": 31.25,
+            "mean_memory_tokens": 926.6875,
+            "mean_memory_source_ratio": 0.28973252564002855,
+            "failures": 2
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 5.3724222198790486,
+            "hop_average_ppl": 3.9877320882679226,
+            "f1": 48.422137073452866,
+            "em": 41.66666666666667,
+            "mean_memory_tokens": 812.0208333333334,
+            "mean_memory_source_ratio": 0.329258316521209,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 5.339648373920543,
+            "hop_average_ppl": 4.222714767492266,
+            "f1": 45.27986633249791,
+            "em": 37.5,
+            "mean_memory_tokens": 806.6666666666666,
+            "mean_memory_source_ratio": 0.33038493052522533,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 4.261517349930148,
+            "hop_average_ppl": 2.8962168546130074,
+            "f1": 47.81964067678353,
+            "em": 38.095238095238095,
+            "mean_memory_tokens": 876.952380952381,
+            "mean_memory_source_ratio": 0.32581117746639243,
+            "failures": 1
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 3.5808465001428864,
+            "hop_average_ppl": 3.453594230586649,
+            "f1": 43.859649122807014,
+            "em": 42.10526315789473,
+            "mean_memory_tokens": 843.578947368421,
+            "mean_memory_source_ratio": 0.29836034441362325,
+            "failures": 1
+          }
+        }
+      },
+      "without_titles": {
+        "all": {
+          "sources": 64,
+          "final_answer_ppl": 4.6231934225112825,
+          "hop_average_ppl": 3.48389461006917,
+          "f1": 44.86555829228243,
+          "em": 37.5,
+          "mean_memory_tokens": 867.921875,
+          "mean_memory_source_ratio": 0.3258064174464719,
+          "failures": 1
+        },
+        "by_panel": {
+          "legacy16": {
+            "sources": 16,
+            "final_answer_ppl": 2.796059595758205,
+            "hop_average_ppl": 2.5238613745033245,
+            "f1": 50.0,
+            "em": 43.75,
+            "mean_memory_tokens": 812.125,
+            "mean_memory_source_ratio": 0.2522321263514962,
+            "failures": 1
+          },
+          "fresh48": {
+            "sources": 48,
+            "final_answer_ppl": 5.466893457766057,
+            "hop_average_ppl": 3.879104798745944,
+            "f1": 43.15407772304324,
+            "em": 35.41666666666667,
+            "mean_memory_tokens": 886.5208333333334,
+            "mean_memory_source_ratio": 0.3503311811447971,
+            "failures": 0
+          }
+        },
+        "by_hop": {
+          "2": {
+            "sources": 24,
+            "final_answer_ppl": 6.407151928999883,
+            "hop_average_ppl": 4.729002921752661,
+            "f1": 31.50656814449918,
+            "em": 20.833333333333336,
+            "mean_memory_tokens": 753.9166666666666,
+            "mean_memory_source_ratio": 0.3105057358108488,
+            "failures": 0
+          },
+          "3": {
+            "sources": 21,
+            "final_answer_ppl": 4.084270628974271,
+            "hop_average_ppl": 2.5357441893138835,
+            "f1": 53.900226757369616,
+            "em": 47.61904761904761,
+            "mean_memory_tokens": 875.2380952380952,
+            "mean_memory_source_ratio": 0.3221570803721759,
+            "failures": 1
+          },
+          "4": {
+            "sources": 19,
+            "final_answer_ppl": 3.510889815018753,
+            "hop_average_ppl": 3.364494394643106,
+            "f1": 51.75438596491229,
+            "em": 47.368421052631575,
+            "mean_memory_tokens": 1003.8421052631579,
+            "mean_memory_source_ratio": 0.349167072068323,
+            "failures": 0
+          }
+        }
+      },
+      "paired_without_minus_with": {
+        "all": {
+          "final_nll": {
+            "left_minus_right": 0.04854894141947129,
+            "cluster_bootstrap_95pct": [
+              -0.2624187707942967,
+              0.35402820512163774
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.008909884068337695,
+            "cluster_bootstrap_95pct": [
+              -0.1890073190345366,
+              0.17098874298224812
+            ]
+          },
+          "f1": {
+            "left_minus_right": -0.8260445128072171,
+            "cluster_bootstrap_95pct": [
+              -10.497835497835498,
+              9.316123156354992
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.006429548645557979,
+            "cluster_bootstrap_95pct": [
+              -0.03089771206537477,
+              0.0427289396879702
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.049746746659003
+        },
+        "legacy16": {
+          "final_nll": {
+            "left_minus_right": 0.14190078717074356,
+            "cluster_bootstrap_95pct": [
+              -0.24798527189608038,
+              0.5964881875661804
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": 0.04721525971496402,
+            "cluster_bootstrap_95pct": [
+              -0.1677339394438604,
+              0.2910402975480624
+            ]
+          },
+          "f1": {
+            "left_minus_right": 12.5,
+            "cluster_bootstrap_95pct": [
+              -10.526315789473685,
+              37.5
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": -0.03750039928853232,
+            "cluster_bootstrap_95pct": [
+              -0.11111096868828833,
+              0.03151287894767578
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.152462303819094
+        },
+        "fresh48": {
+          "final_nll": {
+            "left_minus_right": 0.01743165950238053,
+            "cluster_bootstrap_95pct": [
+              -0.3745929419603282,
+              0.37519193136863016
+            ]
+          },
+          "hop_nll": {
+            "left_minus_right": -0.027618265329438268,
+            "cluster_bootstrap_95pct": [
+              -0.27634670178974025,
+              0.1903993300488658
+            ]
+          },
+          "f1": {
+            "left_minus_right": -5.268059350409623,
+            "cluster_bootstrap_95pct": [
+              -15.844298245614036,
+              4.323668366318094
+            ]
+          },
+          "memory_ratio": {
+            "left_minus_right": 0.021072864623588077,
+            "cluster_bootstrap_95pct": [
+              -0.02271014215788061,
+              0.06164774585656132
+            ]
+          },
+          "final_ppl_ratio_left_over_right": 1.0175844775448672
+        }
+      }
+    }
+  },
+  "conditional_nll250": {
+    "with_titles": {
+      "all": {
+        "sources": 64,
+        "final_answer_ppl": 4.303162812066951,
+        "hop_average_ppl": 3.4596380383065717,
+        "f1": 49.71247785276318,
+        "em": 40.625,
+        "mean_memory_tokens": 845.96875,
+        "mean_memory_source_ratio": 0.3242671447614014,
+        "failures": 3
+      },
+      "by_panel": {
+        "legacy16": {
+          "sources": 16,
+          "final_answer_ppl": 2.4873149972323443,
+          "hop_average_ppl": 2.4025108667048194,
+          "f1": 59.166666666666664,
+          "em": 50.0,
+          "mean_memory_tokens": 827.5,
+          "mean_memory_source_ratio": 0.26043732256119945,
+          "failures": 3
+        },
+        "fresh48": {
+          "sources": 48,
+          "final_answer_ppl": 5.165829975485176,
+          "hop_average_ppl": 3.906781277170277,
+          "f1": 46.56108158146202,
+          "em": 37.5,
+          "mean_memory_tokens": 852.125,
+          "mean_memory_source_ratio": 0.3455437521614687,
+          "failures": 0
+        }
+      },
+      "by_hop": {
+        "2": {
+          "sources": 24,
+          "final_answer_ppl": 4.805139145359166,
+          "hop_average_ppl": 3.9744646004721207,
+          "f1": 49.89108868184955,
+          "em": 41.66666666666667,
+          "mean_memory_tokens": 840.7083333333334,
+          "mean_memory_source_ratio": 0.34691268227937905,
+          "failures": 0
+        },
+        "3": {
+          "sources": 21,
+          "final_answer_ppl": 4.404220333393492,
+          "hop_average_ppl": 2.972636677386039,
+          "f1": 50.04186289900575,
+          "em": 38.095238095238095,
+          "mean_memory_tokens": 866.047619047619,
+          "mean_memory_source_ratio": 0.3225596860066556,
+          "failures": 2
+        },
+        "4": {
+          "sources": 19,
+          "final_answer_ppl": 3.6485230401384676,
+          "hop_average_ppl": 3.4336218416476023,
+          "f1": 49.122807017543856,
+          "em": 42.10526315789473,
+          "mean_memory_tokens": 830.421052631579,
+          "mean_memory_source_ratio": 0.2975494465202539,
+          "failures": 1
+        }
+      }
+    },
+    "without_titles": {
+      "all": {
+        "sources": 64,
+        "final_answer_ppl": 4.677575422722474,
+        "hop_average_ppl": 3.4752571963548995,
+        "f1": 44.22126994737289,
+        "em": 35.9375,
+        "mean_memory_tokens": 915.671875,
+        "mean_memory_source_ratio": 0.3423658318296818,
+        "failures": 1
+      },
+      "by_panel": {
+        "legacy16": {
+          "sources": 16,
+          "final_answer_ppl": 2.5886736651211324,
+          "hop_average_ppl": 2.4221607746968883,
+          "f1": 52.5,
+          "em": 43.75,
+          "mean_memory_tokens": 862.25,
+          "mean_memory_source_ratio": 0.2676852086806042,
+          "failures": 1
+        },
+        "fresh48": {
+          "sources": 48,
+          "final_answer_ppl": 5.697293985762496,
+          "hop_average_ppl": 3.9196589397800152,
+          "f1": 41.46169326316385,
+          "em": 33.33333333333333,
+          "mean_memory_tokens": 933.4791666666666,
+          "mean_memory_source_ratio": 0.36725937287937427,
+          "failures": 0
+        }
+      },
+      "by_hop": {
+        "2": {
+          "sources": 24,
+          "final_answer_ppl": 6.039492526238366,
+          "hop_average_ppl": 4.567859268734191,
+          "f1": 35.744348244348245,
+          "em": 25.0,
+          "mean_memory_tokens": 798,
+          "mean_memory_source_ratio": 0.3245024211325922,
+          "failures": 0
+        },
+        "3": {
+          "sources": 21,
+          "final_answer_ppl": 3.649908691218796,
+          "hop_average_ppl": 2.413450241847359,
+          "f1": 54.7125516873416,
+          "em": 47.61904761904761,
+          "mean_memory_tokens": 886.7142857142857,
+          "mean_memory_source_ratio": 0.3256442380385768,
+          "failures": 1
+        },
+        "4": {
+          "sources": 19,
+          "final_answer_ppl": 4.455697555009699,
+          "hop_average_ppl": 3.6815816875548406,
+          "f1": 43.333333333333336,
+          "em": 36.84210526315789,
+          "mean_memory_tokens": 1096.3157894736842,
+          "mean_memory_source_ratio": 0.3834119016372267,
+          "failures": 0
+        }
+      }
+    },
+    "paired_without_minus_with": {
+      "all": {
+        "final_nll": {
+          "left_minus_right": 0.08342961360177492,
+          "cluster_bootstrap_95pct": [
+            -0.1705301745063451,
+            0.3605385727886957
+          ]
+        },
+        "hop_nll": {
+          "left_minus_right": 0.004504519226346291,
+          "cluster_bootstrap_95pct": [
+            -0.15748782726068464,
+            0.1607341006935068
+          ]
+        },
+        "f1": {
+          "left_minus_right": -5.491207905390291,
+          "cluster_bootstrap_95pct": [
+            -13.696524943131278,
+            1.8747677443329616
+          ]
+        },
+        "memory_ratio": {
+          "left_minus_right": 0.018098687068280394,
+          "cluster_bootstrap_95pct": [
+            -0.02777990536494564,
+            0.06921264032635586
+          ]
+        },
+        "final_ppl_ratio_left_over_right": 1.0870087019727892
+      },
+      "legacy16": {
+        "final_nll": {
+          "left_minus_right": 0.039941831822562536,
+          "cluster_bootstrap_95pct": [
+            -0.4040376625119871,
+            0.4942466831694429
+          ]
+        },
+        "hop_nll": {
+          "left_minus_right": 0.008145638958428347,
+          "cluster_bootstrap_95pct": [
+            -0.19870966574156276,
+            0.2312844244826637
+          ]
+        },
+        "f1": {
+          "left_minus_right": -6.666666666666667,
+          "cluster_bootstrap_95pct": [
+            -15.185185185185185,
+            0.0
+          ]
+        },
+        "memory_ratio": {
+          "left_minus_right": 0.007247886119404795,
+          "cluster_bootstrap_95pct": [
+            -0.10896696007428916,
+            0.14312696460890384
+          ]
+        },
+        "final_ppl_ratio_left_over_right": 1.0407502338873729
+      },
+      "fresh48": {
+        "final_nll": {
+          "left_minus_right": 0.0979255408615124,
+          "cluster_bootstrap_95pct": [
+            -0.22315338599414106,
+            0.4080637663469676
+          ]
+        },
+        "hop_nll": {
+          "left_minus_right": 0.003290812648985606,
+          "cluster_bootstrap_95pct": [
+            -0.21088489244965694,
+            0.1651747270685922
+          ]
+        },
+        "f1": {
+          "left_minus_right": -5.099388318298165,
+          "cluster_bootstrap_95pct": [
+            -15.573806699126393,
+            3.8988944831336134
+          ]
+        },
+        "memory_ratio": {
+          "left_minus_right": 0.02171562071790559,
+          "cluster_bootstrap_95pct": [
+            -0.026074600650383598,
+            0.06911585636356256
+          ]
+        },
+        "final_ppl_ratio_left_over_right": 1.1028806625071716
+      }
+    }
+  }
+}

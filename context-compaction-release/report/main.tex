@@ -1,0 +1,221 @@
+\documentclass[11pt,letter,twocolumn]{article}
+\usepackage[margin=2.5cm,columnsep=0.6cm]{geometry}
+\usepackage{amsmath,graphicx,mathptmx,url}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\dbltopfraction}{0.85}
+\brokenpenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\plainreportlink}[2]{#2 (\url{#1})}
+\IfFileExists{etoolbox.sty}{\usepackage[hidelinks]{hyperref}}{\let\href\plainreportlink}
+% Set this to the GitHub repository URL after publication.
+\newcommand*{\projectrepository}{}
+\title{\bfseries Question-Agnostic Context Compaction\\for Small Language Models}
+\author{Shilin Ma \\ 11-967, Homework 12}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask whether a small language model can write a compact memory before seeing the downstream question and preserve facts that bounded retrieval might miss. We compare a zero-shot writer with three LoRA writers trained on preferences from a Qwen judge, a GPT judge, or the frozen Qwen3.5-4B reader's answer likelihood. On an audited 146-question subset of MuSiQue validation, the likelihood-trained writer reduced evidence by 51.9\% with 33.42 answer F1 and 7.67 final-answer perplexity. At the same evidence budget, retrieval alone reached 32.24 F1 and 8.81 perplexity. Both differences had wide uncertainty. The GPT-judged writer reached the highest observed F1 (38.58) with 14.1\% reduction. In a 16-problem TACO transfer pilot, both writers expanded the supplied evidence and few generated programs passed. The results show a compression--quality trade-off and establish retrieval as a strong control.
+\end{abstract}
+
+\section{Task, data, and evaluation}
+\subsection{Task and motivation}
+A memory writer sees a source $x$ and produces notes $m(x)$ before receiving a downstream question $q$. A frozen reader then answers using $m(x)$ and, in hybrid conditions, a bounded set of passages retrieved from $x$ using $q$. The writer knows the type of future task, which is reading comprehension here. It receives no question, answer, decomposition, or support labels. This tests whether one memory can preserve entities, exact qualifiers, and connections that matter for an unspecified future question.
+
+We hypothesize that a synopsis can complement retrieval by preserving relationships spread across passages. We also expect that likelihood feedback may favor facts the reader can use, while a stronger judge may favor broader coverage and longer notes. Our practical target is at least 50\% fewer evidence tokens. Generating the memory incurs an upfront cost that may only pay off across repeated uses. Anthropic's study of agent memory motivates evaluating consolidation alongside later search \cite{anthropic}. ACON optimizes compression guidelines using downstream failures and distills the compressor, while LLMLingua-2 selects tokens for task-agnostic prompt compression \cite{acon,llmlingua}. Our experimental contribution is a comparison of judge preferences and intermediate-plus-final answer likelihood for training a question-blind writer. We hold the reader and retrieved passages fixed across writers and compare each writer with retrieval alone at its realized evidence budget.
+
+\subsection{Data and split provenance}
+MuSiQue-Ans combines existing single-hop questions into 2--4-hop questions. Each example has a bundle of roughly 20 Wikipedia passages, including supporting passages and distractors, a reference answer and aliases, and a decomposition \cite{musique}. The release contains 19,938 labeled training, 2,417 labeled validation, and 2,459 official test questions. The public test file lacks the reference answers needed for local F1 and PPL. For example, one training question asks whom the actor who played Toy Santa in \emph{The Santa Clause 2} played in \emph{Toy Story}. The reference chain links Toy Santa to Tim Allen and Tim Allen to Buzz Lightyear. The writer reads the passages and the reader receives the question after the notes are written.
+
+We trained in a fixed source order in blocks of 250, with identical passage bundles grouped into one source. A retrospective audit found that the earlier 16-question reserve had already appeared in exploratory evaluations. Our current development panel is formed from all 49 previously unused labeled training questions whose passages were absent from the audited earlier contexts. It contains 46 two-hop and 3 three-hop questions. We treat support and distractor text equally because the writer sees both. Exact title and text matching identified 665 distinct passages. We removed 889 previously eligible sources sharing any of those passages from the future training pool, leaving 14,704 sources. None of the 49 cases shares exact passages with the completed training prefix. Some questions share passages with one another, forming 27 connected groups.
+
+Separately, 167 of the 2,417 official validation questions had zero exact title-and-text passage overlap with the entire official training split. We excluded 21 because they appeared in known targeted LoRA development, prompting, or reader-diagnostic panels. The remaining 146 form our final project evaluation panel (118 two-hop, 22 three-hop, 6 four-hop, and 41 connected passage groups). Earlier broad baselines scored the official validation file, so this is an audited, passage-disjoint validation subset with prior baseline exposure. We froze the prompt, reader, and checkpoint choices before the matched comparison. Exact matching can leave paraphrases or repeated factual content across splits, and the hop imbalance limits conclusions about four-hop questions.
+
+\subsection{Ethical considerations}
+MuSiQue inherits uneven coverage of people, geography, and subject matter from Wikipedia and its seed datasets. Exact overlap checks do not establish absence from base-model pretraining. A compressed note can drop uncertainty, qualifiers, or minority viewpoints while remaining fluent. This is consequential when a downstream decision treats a synopsis as complete. Retaining the original evidence enables verification. The external GPT judge was used on public training text and excludes deployment or private user data. The coding extension uses the public TACO release, whose upstream problems and solutions may carry distinct licenses \cite{taco,tacodata}. Executable correctness is limited to the supplied tests and cannot establish code quality, safety, or fitness for deployment.
+
+\subsection{Example and formulation of fine-tuning data}
+The input is the writer instruction and the ordered original passages, with passage numbers and titles preserved. The output is a factual synopsis. We group examples with the same passage bundle and retain reference aliases and hop decompositions separately for scoring. During training, each writer samples two completions from its current adapter. A separate stage uses the downstream task information to prefer one completion. During inference, the writer generates one synopsis and the reader receives the question after the synopsis is fixed. DPO scores the complete candidate summaries plus the end token.
+
+For one recorded preference example (\texttt{2hop\_\_322215\_529125}), the writer receives the instruction below and a bundle beginning with a passage titled \emph{Kingston Powerhouse}. Other passages connect Avery to Calaveras County and San Andreas. The two entries show the openings of the actual response targets.
+\begin{quote}\small
+\textbf{Preferred (637 tokens).} Kingston Powerhouse: Disused power plant in Canberra, Australian Capital Territory (ACT)\\
+\textbf{Rejected (579 tokens).} Kingston Powerhouse: Disused power plant in Canberra (ACT), Australia
+\end{quote}
+The reader was scored on \emph{Calaveras County} for the intermediate relation and \emph{San Andreas} for the final question about the county seat. The full preferred target had mean hop NLL 0.163 and length-adjusted cost 0.198, compared with 0.295 and 0.327 for the rejected target. The scores reflect the complete notes.
+
+\subsection{Metrics}
+We generate one greedy short answer and take the best normalized token F1 or exact match over the reference aliases, following the dataset's answer-overlap evaluation \cite{musique}. F1 credits partially correct strings and exact match requires a full normalized match. We also score the canonical reference with teacher forcing. Final-answer PPL is the exponential of the equal-question mean of answer-token NLL, excluding prompt and end tokens. It measures the probability assigned to the reference wording and can improve even when the top generated answer is wrong. Intermediate targets use gold answers to resolve previous hops, so hop-average PPL measures local support given those answers. We report the actual fraction of source evidence removed, $1-\sum_i (|m_i|+|r_i|)/\sum_i|x_i|$, in Qwen tokenizer tokens. Failed memories remain in the denominator and fall back to retrieval. We compute 95\% paired bootstrap intervals by resampling connected passage groups. Writer and reader input and output tokens are counted for the single-question cost comparison.
+
+\section{In-context learning and prompting}
+\subsection{Prompt development}
+We compared a coding-handoff prompt with a reading-comprehension preparation prompt, natural and targeted lengths, and clipping as a budget control. In a 100-question MuSiQue development pilot, the coding-handoff prompt scored 13.93 F1. Task-framed natural notes scored 39.60 and retained 85.77\% of the source, while full context scored 46.18. Asking for 40\% retention achieved 75.72\% actual retention at 36.56 F1. Clipping to the target brought F1 down to 20.12. The task-framed prompt also changed the requested content and format, so this experiment measures their combined effect. The soft length instruction missed its target and clipping lost useful information. These comparisons use the same 100 questions and the reader setup from that phase.
+
+In a separate MISeD meeting pilot \cite{mised}, we tested demonstrations drawn from training meetings, using model drafts or teacher summaries plus source-grounded feedback. We reversed the order of a stronger example and a failure case. Across 468 reader questions, the best observed demonstration score was 27.68 F1, versus 27.05 for the matched zero-shot condition, with mixed results across orderings and reference likelihood metrics. That pilot gave limited evidence to justify the extra demonstration context. The final MuSiQue baseline uses a zero-shot prompt, and the few-shot results apply to the separate meeting corpus.
+
+\subsection{Final zero-shot prompt}
+We chose a task-framed synopsis prompt that asks the writer to complement bounded retrieval. Its system message is reproduced below.
+\begin{quote}\small
+Write a compact factual synopsis for unknown future questions. Parts of the original passages can be retrieved, but bounded retrieval can miss bridge facts. Complement retrieval while retaining essential facts. Do not use outside knowledge. Do not invent links. Return only concise notes, without an introduction or explanation.
+\end{quote}
+The writer user message places the ordered passages between \lq\lq Documents:\rq\rq{} and \lq\lq Write only the memory.\rq\rq{} The reader gets the memory first, followed by retrieved evidence and the question. Its system message is reproduced below.
+\begin{quote}\small
+Answer the question using the supplied context. Follow evidence across passages when necessary. Give your best short answer. Return only the answer, without explanation.
+\end{quote}
+The prompt-only writer and all LoRA writers use identical writer instructions. We froze this prompt for a controlled comparison.
+
+\subsection{Model selection}
+We chose Qwen3.5-4B for experiments on a 16\,GB RTX 4080. In an earlier diagnostic, a same-family 9B reader improved from 20.48 to 34.57 F1 when given bounded, task-focused memory in place of the original memory. It exceeded the 4B reader by 8.97 F1 points on the same bounded inputs. We kept the 4B reader fixed throughout the main experiment to measure changes to the writer. A thinking-mode pilot exposed higher latency and output-budget issues, so the main evaluation used direct, greedy decoding with thinking disabled. Cross-family portability of the writer prompt remains untested.
+
+\section{Preference fine-tuning}
+\subsection{Training protocol}
+We used 4-bit NF4 Qwen3.5-4B with bfloat16 computation and LoRA on all eligible linear layers ($r=4$, $\alpha=8$) \cite{lora,qlora}. Low-rank adapters fit the GPU budget and let us keep the base fixed. All three arms started with the same adapter initialization and processed a common order of training sources. At each eight-source batch, each arm sampled two source-only summaries from its current policy (temperature 0.9, top-$p$ 0.95, top-$k$ 20), labeled the resulting pairs, and updated before generating the next batch. We used AdamW at $2\times 10^{-5}$, gradient accumulation over four pairs, and DPO $\beta=0.1$. We kept these settings fixed across arms after the pilot instead of searching them independently. Each 250-source block consumed a new slice of the training pool. This gave a checkpoint for evaluation and avoided calling a partial pass a full dataset epoch.
+
+The adapter-disabled base provides the frozen DPO reference. For preferred $m^+$ and rejected $m^-$, DPO increases their sequence log-probability gap relative to that base under the same writer input \cite{dpo}. Candidate generation has a safety cap but completed notes are kept at their natural lengths. Invalid and duplicate candidates can leave a source without a training pair.
+
+\subsection{Preference labels}
+\begin{itemize}
+\item \textbf{Qwen and GPT judges.} A local Qwen3.5-4B or GPT-6 Luna sees both candidate notes alongside the original passages, evaluation questions, reference answers, and retrieved evidence. It chooses the more useful, source-grounded synopsis and gives a brief reason. We check both presentation orders. For the first 500 sources, valid indecision or order disagreement preferred the shorter note. Later blocks require consistent quality judgments or an explicit tie in both orders. A consistent tie prefers the shorter note and order disagreements are discarded. The judge arms also use a DPO length adjustment proportional to the difference in retained-source ratios.
+\item \textbf{Reader likelihood.} The preferred note minimizes
+\[
+  \begin{aligned}
+    C(m)={}&\operatorname{mean}_{q,h}\operatorname{NLL}_{\rm answer}(q_h\mid m,r_{q_h})\\
+           &+0.1\,\frac{|m|}{|x|}.
+  \end{aligned}
+\]
+Every question for a source contributes equally, with its intermediate hops and final question weighted equally within the question. Both candidates get the same retrieved evidence for each target $q_h$. Cost differences at most 0.001 are discarded. After 500 sources, the absolute cost gap scales the DPO loss with a clipped weight calibrated on the first 500 training sources. Length affects the labels through $C(m)$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/dev49-frontier.pdf}
+\caption{Evidence reduction versus final-answer perplexity and F1 on dev49. Colored lines connect 17 LoRA checkpoints in training order across the three arms. Endpoint labels give the number of training sources processed for each arm. The dashed line marks the 50\% evidence reduction target.}
+\label{fig:frontier}
+\end{figure*}
+
+\subsection{Selection and scaling}
+We monitored downstream QA and a fixed 64-pair probe because fresh training pairs change as the writer changes. We selected GPT-1000 and Qwen-1500 for their highest observed dev49 F1 within each judge arm. For NLL, we selected NLL-1250 because it had the lowest dev49 final-answer PPL among checkpoints meeting the 50\% reduction target. The arms ran for different numbers of sources and this is a comparison of selected systems. A controlled comparison of judge model size would use common checkpoints, equal labeling budgets, and multiple seeds.
+
+With more compute, we would train longer on the audited pool across multiple seeds and evaluate on more independent passage groups. We would sweep LoRA rank, learning rate, and length prices on a separate validation set. With multiple questions per source, we could test whether average answer NLL selects memories that serve a wider range of future questions. A matched-budget comparison of the judge and likelihood objectives would separate the value of the feedback from the effect of keeping more tokens.
+
+\section{Results}
+\subsection{Development results}
+
+Figure~\ref{fig:frontier} shows the development trajectories. On dev49, the GPT-judged writer reached 43.82 F1 at 19.2\% reduction, and the Qwen-judged writer reached 40.45 F1 at 36.9\% reduction. NLL-1250 achieved 57.3\% reduction, 5.98 PPL, and 35.35 F1. Its matched-budget retrieval control achieved 6.30 PPL and the same F1. NLL checkpoints at 1,500 and 1,750 sources reached 6.45 and 6.71 PPL. Their F1 scores were 36.14 and 34.96, at 55.2\% and 57.6\% reduction. Further training did not improve on the 1,250-source checkpoint under the chosen dev criterion.
+
+The NLL trend depended on the evaluation panel. From 750 to 1,000 sources, final PPL fell from 6.51 to 6.20 on dev49 and rose from 4.67 to 5.45 on the earlier balanced 48-question panel. The reversal persisted for two-hop questions. Both panels were disjoint from the NLL training prefix, and dev49's two-hop sources were longer on average. The fixed-pair probe also fell from 59.4\% to 51.6\% reference-relative preference accuracy between 1,000 and 1,250 sources while dev49 PPL improved. These measures give limited evidence of a stable improvement from additional training.
+
+We also removed titles and paragraph numbers from the writer input in a development diagnostic while preserving the passage bodies and reader retrieval. At 500 training sources, F1 fell by 0.83 points for NLL, 1.45 for Qwen, and 3.08 for GPT on the 64-question panel. At 1,500 sources, Qwen's no-title F1 fell by 4.54 points on that panel and rose by 0.81 on a separate 96-question development panel. Sensitivity to source formatting varied with the evaluation questions.
+
+\subsection{Final matched MuSiQue comparison}
+All methods use the same 146 questions and frozen 4B reader. For each question, retrieval combines BM25 and Qwen3-Embedding-0.6B with reciprocal rank fusion. A Qwen3-Reranker-0.6B reranks the top candidates before passages are packed into the token budget. Every memory condition receives the same 512-token retrieval evidence (R512). For each writer, the matched retrieval-only control packs the same ranking to the total size of its memory plus R512, within packing granularity. This comparison tests the value of the note at the reader budget it actually uses. Table~\ref{tab:final} and Figure~\ref{fig:final} report the results.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\hline
+Method & Tokens & Reduction & PPL & F1 \\
+\hline
+Full context & 2,449 & 0.0\% & 3.67 & 35.20 \\
+R512 & 512 & 79.1\% & 21.93 & 21.08 \\
+R1024 & 1,024 & 58.2\% & 10.68 & 33.85 \\
+Untrained writer + R512 & 1,214 & 50.4\% & 8.59 & 31.95 \\
+\quad Matched retrieval & 1,214 & 50.4\% & 9.11 & 31.57 \\
+NLL-1250 + R512 & 1,178 & 51.9\% & 7.67 & 33.42 \\
+\quad Matched retrieval & 1,178 & 51.9\% & 8.81 & 32.24 \\
+Qwen-1500 + R512 & 1,743 & 28.8\% & 5.56 & 36.89 \\
+\quad Matched retrieval & 1,742 & 28.9\% & 5.94 & 32.33 \\
+GPT-1000 + R512 & 2,104 & 14.1\% & 4.85 & 38.58 \\
+\quad Matched retrieval & 2,099 & 14.3\% & 4.62 & 35.23 \\
+\hline
+\end{tabular}}
+\caption{Final results on the audited 146-question MuSiQue validation subset. Evidence tokens are means and exclude instructions and question text. Untrained and NLL memories failed on three questions each, and each judge-trained writer failed on one. The reported scores include retrieval-only fallbacks.}
+\label{tab:final}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figures/final146-frontier.pdf}
+\caption{Final evidence--quality trade-off. Each colored summary marker is linked to an \textsf{x} for its matched retrieval-only control. Gray circles show fixed-budget retrieval and full context. Lines between these circles guide the eye.}
+\label{fig:final}
+\end{figure*}
+
+\paragraph{Does training help at a comparable context size?}
+Compared with the untrained writer, NLL-1250 used 36 fewer evidence tokens on average, reduced PPL by 10.6\%, and added 1.47 F1 points. The paired 95\% intervals were $[0.81,1.08]$ for the PPL ratio and $[-6.23,6.23]$ for the F1 difference. Against its matched retrieval control, NLL-1250 reduced PPL by 12.9\% (ratio $0.87$, interval $[0.55,1.11]$) and gained 1.18 F1 points ($[-5.22,14.06]$). The direction is consistent with complementary notes and the intervals leave room for the opposite result. Compared with the cheaper R1024 baseline, NLL-1250 used about 154 more evidence tokens, reduced PPL by 28.2\% (ratio $0.72$, interval $[0.44,0.99]$), and scored 0.44 F1 points lower ($[-8.20,10.91]$).
+
+\paragraph{What did the judges buy?}
+Both judge-trained writers produced more evidence and scored higher in F1 than NLL-1250, using about 565 extra evidence tokens for Qwen and 926 for GPT. At their own matched budgets, Qwen gained 4.56 F1 points ($[-0.64,15.97]$) and GPT gained 3.34 ($[-1.71,13.65]$). Qwen had lower PPL than its control and GPT had higher PPL. Both paired PPL intervals included parity. GPT's observed F1 exceeded full context by 3.37 points ($[-2.19,13.55]$), while full context had the lowest PPL. The judge checkpoints' absolute F1 and reduction were lower than on dev49. The judge ordering held and the matched-budget intervals were wide. The panel differences and repeated checkpoint selection on a small development set make it hard to separate selection effects from differences in question difficulty.
+
+\paragraph{Which approach would we use?}
+For one MuSiQue-style question and a small reader budget, R1024 is a competitive default. It achieved 33.85 F1 with 58.2\% evidence reduction and skipped synopsis generation. For reusable notes at the 50\% reduction target, NLL-1250 is the best trained candidate observed here by final-answer PPL. For a single question, it processed about 4,638 writer-and-reader tokens compared with 1,112 for R1024 and 2,541 for full context, even though it saved reader evidence. We did not measure the point at which note reuse pays for its generation in latency or GPU cost. The GPT writer's higher observed F1 came with a context close to full length.
+
+\subsection{Error analysis}
+We inspected final-panel questions where the prompted and NLL writers produced different answers. Each pair used identical retrieved passages.
+
+\paragraph{Using the wrong relation.}
+For the \emph{Steven the Sword Fighter} question, both notes preserved the episode's writers and credited Rebecca Sugar with creating \emph{Steven Universe}. Retrieval also contained both facts. The reader given prompted notes returned episode writers Joe Johnston and Jeff Liu. With NLL-trained notes, it returned Rebecca Sugar. The trained note stated the series--creator relation directly and was 104 tokens shorter. Reference NLL fell from 1.06 to 0.35. The result is consistent with clearer relation wording helping the reader select already available evidence.
+
+\paragraph{Losing an essential detail.}
+For the question about the original voice of Mickey Mouse, R512 recovered the game--character link but omitted the original voice credit. The untrained note preserved Walt Disney's voice credit and the reader answered correctly. The NLL writer kept the creation credit and dropped the voice credit. Its reader returned \emph{Mickey Mouse}, the intermediate entity. The synopsis shrank from 644 to 412 tokens and reference NLL rose from 0.04 to 0.37. This case shows a detail lost during compression that the shared retrieval could not recover.
+
+\paragraph{Likelihood and generation can disagree.}
+For the question about the Indian president who received the highest civilian award before taking office, the prompted reader returned the reference, A.~P.~J. Abdul Kalam. The trained reader returned Sarvepalli Radhakrishnan even though canonical-answer NLL fell from 0.83 to 0.24. The source includes awards and dates for more than one person. Teacher forcing measures the reference's token probabilities, while generation selects a single answer from competing options. These inspected cases illustrate mechanisms and do not estimate their frequencies.
+
+\section{Coding transfer pilot}
+TACO provides programming statements, human solutions, and executable tests \cite{taco,tacodata}. Its statements rely on details such as indexing, input format, and edge cases. We selected 16 standard-input/output official test problems by a fixed hash, with eight easy or medium and eight harder problems. Eligible statements had 700--4,500 Qwen tokens. Each condition received the same 128-token opening cue, counted as evidence. We froze Qwen3.5-4B as a greedy Python generator and compared full specifications, 256-token retrieval, budget-matched prefix and retrieval controls, and prompted or NLL-1750 notes with the same 256-token retrieval. NLL-1750 was the available transfer checkpoint when the pilot was frozen. The writer saw the public specification. Reference solutions and test cases remained with the evaluator. Pass@1 required the first generated program to pass every supplied test under a whitespace-token output comparison.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}
+\hline
+Method & \shortstack{Passed\\ / 16} & \shortstack{Evidence\\reduction} & \shortstack{Output\\cap hits} \\
+\hline
+Full specification & 0 & 0.0\% & 11 \\
+Retrieval, 256 tokens & 1 & 55.9\% & 10 \\
+Matched prefix & 0 & 5.1\% & 12 \\
+Matched retrieval & 0 & 4.9\% & 12 \\
+Untrained synopsis + retrieval & 2 & $-43.4$\% & 10 \\
+NLL-1750 synopsis + retrieval & 1 & $-26.7$\% & 12 \\
+\hline
+\end{tabular}}
+\caption{TACO specification pilot. Negative reduction means that the reader received more evidence tokens than in the full-specification condition. Matched controls target the NLL condition's evidence budget, subject to available original text.}
+\label{tab:taco}
+\end{table}
+
+Across the six conditions in Table~\ref{tab:taco}, the reader hit the 2,048-token generation limit on 67 of 96 attempts. All capped generations failed Python syntax parsing, while all 29 uncapped generations parsed. The full-specification control passed zero problems, and both writers expanded the average evidence length. The effect of successful compaction on executable correctness therefore remains open. The source was a standalone problem statement. Evaluation on evolving coding histories remains future work.
+
+\begin{samepage}
+\section{Conclusions and future work}
+The strongest evidence for question-blind compaction is that the NLL-trained writer preserved much of the observed QA performance at roughly half the reader evidence. At matched budgets, the effects were uncertain and R1024 was competitive at lower single-question cost. The judge-trained writers preserved more evidence and obtained higher observed F1, while the TACO transfer exposed both length-control and reader-completion problems.
+
+A next experiment would prescribe a memory with entities and aliases, decisions and rationale, dates and qualifiers, and pointers to recoverable details. We would compare it with free-form notes and matched retrieval at the same measured budgets, and audit whether relationships, negation, and exact constraints survive. A larger passage-group holdout with more three- and four-hop questions would help test whether dispersed evidence makes these notes useful. For coding, we would first establish a reader that reliably completes programs on full inputs, then test repeated compaction across debugging and requirement changes. Multiple future queries, executable tests, and measured latency would show when creating a reusable memory pays for itself.
+\par\end{samepage}
+
+\section*{Reproducibility}
+The reproducibility package includes experiment code, data split IDs, model and run configurations, the evaluated LoRA adapters, and per-question outputs for the final comparison. A CPU-only script recomputes the reported scores and paired intervals from those outputs. Plotting code regenerates both figures.
+\ifx\projectrepository\empty\else
+The package is available at \expandafter\url\expandafter{\projectrepository}.
+\fi
+
+\section*{AI use disclosure}
+I used OpenAI's ChatGPT and Codex to help plan and implement experiments, run evaluations, analyze results, create figures, and draft and revise this report.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{musique} H. Trivedi et al. \href{https://aclanthology.org/2022.tacl-1.31/}{MuSiQue: Multihop Questions via Single-hop Question Composition}. TACL, 2022.
+\bibitem{anthropic} Anthropic. \href{https://www.anthropic.com/research/components-of-agent-memory}{The Components of Agent Memory}. 2026.
+\bibitem{acon} M. Kang et al. \href{https://arxiv.org/abs/2510.00615}{ACON: Optimizing Context Compression for Long-horizon LLM Agents}. ICML, 2026.
+\bibitem{llmlingua} Z. Pan et al. \href{https://aclanthology.org/2024.findings-acl.57/}{LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression}. Findings of ACL, 2024.
+\bibitem{lora} E. Hu et al. \href{https://arxiv.org/abs/2106.09685}{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR, 2022.
+\bibitem{qlora} T. Dettmers et al. \href{https://arxiv.org/abs/2305.14314}{QLoRA: Efficient Finetuning of Quantized LLMs}. NeurIPS, 2023.
+\bibitem{dpo} R. Rafailov et al. \href{https://arxiv.org/abs/2305.18290}{Direct Preference Optimization: Your Language Model is Secretly a Reward Model}. NeurIPS, 2023.
+\bibitem{mised} L. Golany et al. \href{https://aclanthology.org/2024.findings-emnlp.106/}{Efficient Data Generation for Source-grounded Information-seeking Dialogs: A Use Case for Meeting Transcripts}. Findings of EMNLP, 2024.
+\bibitem{taco} R. Li et al. \href{https://arxiv.org/abs/2312.14852}{TACO: Topics in Algorithmic COde generation dataset}. 2023.
+\bibitem{tacodata} BAAI. \href{https://huggingface.co/datasets/BAAI/TACO}{TACO dataset card and release}. Hugging Face.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "text": "Objective: Find the minimum total energy required to reach each intersection $i$ from intersection 1.\nInput Format:\n- First line: integer $n$ ($1 \\le n \\le 200,000$).\n- Second line: $n$ integers $a_1, a_2, \\dots, a_n$ where $i \\le a_i \\le n$ and $a_i \\le a_{i+1}$ for all $i < n$.\nOutput Format:\n- Single line containing $n$ integers $m_1, m_2, \\dots, m_n$, where $m_i$ is the minimum energy to reach intersection $i$.\nConstraints:\n- Walking from $i$ to $j$ costs $|i - j|$ energy.\n- There are $n$ shortcuts; the $i$-th shortcut allows moving from $i$ to $a_i$ with cost 1.\n- Shortcuts are directed ($i \\to a_i$ only).\n- A shortcut is valid if $p_i + 1 = a_{p_i}$ and $a_{p_i} \\neq p_i$; in this case, cost is 1 instead of $|p_i - p_{i+1}|$.\n- Note: The condition $p_i + 1 = a_{p_i}$ implies $a_{p_i} = p_i + 1$. The specification text contains a potential typo or specific phrasing regarding this condition, but the examples clarify that shortcuts generally allow jumping to $a_i$ with cost 1 regardless of the immediate adjacency, while normal walking costs the distance.\nEdge Cases:\n- $n=1$: Output is 0.\n- $a_i = i$: No self-loop shortcut (implied by $a_i \\le a_{i+1}$ and context, though strictly $a_i \\ge i$).\n- $a_i = i+1$: Shortcut cost 1 equals normal walking cost $|(i+1)-i|=1$.\n- $a_i > i+1$: Shortcut provides savings compared to normal walking.\nExamples:\n- Input: 3, [2, 2, 3] -> Output: 0 1 2\n- Input: 5, [1, 2, 3, 4, 5] -> Output: 0 1 2 3 4\n- Input: 7, [4, 4, 4, 4, 7, 7, 7] -> Output: 0 1 2 1 2 3 3\n",
+  "prefix_sha256": "45e80fe1648841f93b739bcf285a8f7f0945af4820ae8ed1d2fe732f878039bb",
+  "input_tokens": 1121,
+  "output_tokens": 563,
+  "seconds": 16.37834734469652,
+  "hit_limit": false,
+  "seed": 20261125
+}

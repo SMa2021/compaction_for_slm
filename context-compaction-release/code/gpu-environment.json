@@ -1,0 +1,21 @@
+{
+  "platform": "Linux x86_64",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "gpu_memory_mib": 16376,
+  "nvidia_driver": "595.99.02",
+  "python": "3.12.3",
+  "torch_cuda": "13.2",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.1",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.21.2",
+    "safetensors": "0.8.0",
+    "flash-linear-attention": "0.6.0",
+    "fla-core": "0.6.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "scope": "Core packages observed in the final evaluator environment and the separate plotting directory. This is an environment record."
+}

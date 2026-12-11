@@ -1,0 +1,44 @@
+{
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "all_delimiters_preserved": true,
+  "checks": [
+    {
+      "tag": "<analysis>",
+      "token_ids": [
+        27,
+        33340,
+        29
+      ],
+      "decoded": "<analysis>"
+    },
+    {
+      "tag": "</analysis>",
+      "token_ids": [
+        510,
+        33340,
+        29
+      ],
+      "decoded": "</analysis>"
+    },
+    {
+      "tag": "<state_snapshot>",
+      "token_ids": [
+        27,
+        2374,
+        51476,
+        29
+      ],
+      "decoded": "<state_snapshot>"
+    },
+    {
+      "tag": "</state_snapshot>",
+      "token_ids": [
+        510,
+        2374,
+        51476,
+        29
+      ],
+      "decoded": "</state_snapshot>"
+    }
+  ]
+}

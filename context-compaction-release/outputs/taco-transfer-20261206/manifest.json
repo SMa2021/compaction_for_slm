@@ -1,0 +1,57 @@
+{
+  "dataset_revision": "d593ed0a2becbbc952230bb89be09189bf1056dc",
+  "original_split": "test",
+  "selection_seed": 20261206,
+  "questions": 16,
+  "eligibility": "700–4500 tokenizer tokens, string stdin/stdout with paired tests, no starter code, function name, images or obvious nonunique-output instructions.",
+  "selection": "Eight EASY/MEDIUM and eight higher-difficulty, drawn by seeded ID hash before model outputs.",
+  "eligible_counts": {
+    "easy_medium": 23,
+    "higher": 59
+  },
+  "difficulty_counts": {
+    "MEDIUM": 7,
+    "EASY": 1,
+    "VERY_HARD": 4,
+    "MEDIUM_HARD": 3,
+    "HARD": 1
+  },
+  "conditions": [
+    "full_spec",
+    "retrieval_256",
+    "prefix_matched",
+    "retrieval_matched",
+    "prompted_memory",
+    "nll_memory"
+  ],
+  "fixed_retrieval_budget": 256,
+  "cue_tokens": 128,
+  "code_limit": 2048,
+  "writer_prompt": "Write a compact factual synopsis of the public programming specification for a later Python implementer. Preserve the objective, input and output formats, exact constraints, edge cases and useful examples. Parts of the original specification can be retrieved. Use the original text only. Return concise notes without solution code, introduction or commentary.",
+  "reader_prompt": "Implement the specified algorithm as a complete Python 3 program. Read standard input and write standard output. Use the supplied context for the task requirements. Return only the program, with no explanation.",
+  "protected_files": {
+    "/home/gpuworker2/slm-retrieval-memory-20261117/tools/taco_transfer.py": "9d65d63489ade05b6835720ef299ade2b1dd924c5d917b35fa713459a39fddc9",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/tools/taco_sandbox.py": "a6f9158ef4b1e63cf3addc672473e8ff6beae1a10e093dc200ece7f53d1018b3",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/full-compaction-20261125/source-snapshot/configs/mised_qwen35_4b.json": "bdf40aaa7855b65343601c5a0b69feac64d102bfcfec1ff6a539c675647e87b5",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/data/test/data-00000-of-00001.arrow": "39e312a5096f88929cbdd7324f06da41b1315d1b32f0d803dbe66dc1957c58fe",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/data.json": "346baf0270b6c9a2c69a6126765c9ecc8b2dab1f2cf6adbf2890b077a078b542",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0083.json": "509d20c56561e1a25bea841c0eb621343bd2a9d0d80ca291d10431fd9c8c314b",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0163.json": "96090540f3defd415bdbdb30928d89662a285583d363fefeeb03a7e684d83358",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0342.json": "eb70f06b9c3154c6776a7cd80f7fd601aebd83267c643b02c51260b4f219262e",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0419.json": "a847535a8d6a873b2bbb5aaa95e6f3f29c2f8956a81403d9f2a296fb8d807dd3",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0440.json": "0326426cb646ec77b42eb99102ff8ca689af452a81ecba586a1f7f8c82ee221b",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0526.json": "0964a5812e34151fb2278076c9ab8db2dc9fc976ac1e75ca0f963554e939d285",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0555.json": "807f5efec82f18d94926724a049dba3538b20f54dae1bf71c69a8204e4ee9e50",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0576.json": "576d12374c4d5abcd4d3b49ec0269c538c518f63c217cdcbc81a4e7a444108ed",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0609.json": "ef0b599b78bf5ff714fdbd06548f0f9d8b2c445b866b8c9825291a6ee0c339a2",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0645.json": "e1f07348d988ce1a6808bfcf8e2b81cfa319d8778446f3e731be78d056530142",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0656.json": "80b5548f0ee6cfe08bc67314072cee92ee828f9755282db4f109f73c2111aefa",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0752.json": "c962910f9e15681bc53dd1d7b39b649fa04823e8d375d4a197fbe5dc60d59430",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0845.json": "8988e7708cf2117ce4e0b85f8a54e465b194cdf987e7e692e3aeaa43af3aea6e",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0854.json": "e9918eadad3594b44bd482d0da0210dbc36924686f4242dd1ba46beef1b2e889",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0976.json": "f8b8364bd90588efc54f9fd9c5bf36892a1379fd8636a59e394b7a8c2953e896",
+    "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/taco-transfer-20261206/scoring-tests/taco-test-0977.json": "39d105c1eadccd5f1e38a47c2f3c713065b74fd8b49f29caa4c35029527ada8c"
+  },
+  "metric": "One greedy program per problem. Pass requires every supplied test under exact whitespace-token comparison, 3s CPU / 5s wall per test, 512 MiB address-space limit. No contest-specific checker.",
+  "input_visibility": "All readers get the same opening cue. Writers see only the original public statement. Hidden test pairs, reference solutions and dataset tags are unavailable to writer, retriever and reader."
+}

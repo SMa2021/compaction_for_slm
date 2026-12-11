@@ -1,0 +1,7 @@
+{
+  "dataset": "artifacts/full-compaction-20261125/data.json",
+  "output": "artifacts/full-compaction-20261125/qwen",
+  "arm": "qwen",
+  "provider": "local",
+  "lambdas": {"judge": 1.0, "nll": 0.0}
+}

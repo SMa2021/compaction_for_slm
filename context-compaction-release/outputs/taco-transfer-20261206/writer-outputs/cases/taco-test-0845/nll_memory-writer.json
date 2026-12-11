@@ -1,0 +1,9 @@
+{
+  "text": "Objective\nDetermine if Bob can find Oliver in a tree-structured city of N houses where the King's Mansion is at address 1.\n\nInput Format\n- First line: integer N (1 ≤ N ≤ 10^5), total number of houses.\n- Next N-1 lines: pairs of integers A and B (1 ≤ A, B ≤ N) representing edges between houses.\n- Next line: integer Q (1 ≤ Q ≤ 5*10^5), number of queries.\n- Next Q lines: three integers type, X, Y (1 ≤ X, Y ≤ N).\n\nOutput Format\n- For each query, print \"YES\" or \"NO\".\n\nQuery Types\n- Type 0 (Bob moves towards King's Mansion): Bob starts at Y and moves along the unique path to house 1. Check if X lies on this path.\n- Type 1 (Bob moves away from King's Mansion): Bob starts at Y and moves along the unique path starting from 1 to the farthest node in Y's subtree. Check if X lies on this path.\n\nConstraints\n- 1 ≤ N ≤ 10^5\n- 1 ≤ A, B ≤ N\n- 1 ≤ Q ≤ 5*10^5\n- 1 ≤ X, Y ≤ N\n\nEdge Cases\n- X equals Y.\n- X equals 1.\n- Y equals 1.\n- X or Y are leaves.\n- Queries where no path exists between X and Y (impossible in a tree, but relevant for path containment).\n\nExamples\n- Query 0 2 8: YES (2 is on path from 8 to 1).\n- Query 1 2 8: NO (2 is not on path from 1 to 8).\n- Query 1 6 5: NO (6 is not on path from 1 to 5).\n- Query 0 6 5: NO (6 is not on path from 5 to 1).\n- Query 1 9 1: YES (9 is on path from 1 to 9).\n",
+  "prefix_sha256": "daa1cd31941edd92bb867d33b16f6c60362e441a6133a2d0629a5021a1cd237a",
+  "input_tokens": 798,
+  "output_tokens": 457,
+  "seconds": 20.846470451913774,
+  "hit_limit": false,
+  "seed": 20261125
+}

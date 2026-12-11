@@ -1,0 +1,9 @@
+{
+  "text": "Objective: Find the minimum total energy required to reach each intersection $i$ from intersection 1.\nInput: An integer $n$ ($1 \\le n \\le 200,000$) and $n$ integers $a_1, a_2, \\dots, a_n$ where $i \\le a_i \\le i+1$ and $a_i \\le a_{i+1}$.\nOutput: $n$ integers $m_1, m_2, \\dots, m_n$ representing the minimum energy to reach intersection $i$.\nConstraints: $a_i \\le a_{i+1}$ for all $i < n$.\nEdge Cases: $n=1$; $a_i = i+1$ for all $i$.\nExamples:\nInput: 3, [2, 2, 3] -> Output: 0 1 2\nInput: 5, [1, 2, 3, 4, 5] -> Output: 0 1 2 3 4\nInput: 7, [4, 4, 4, 4, 7, 7, 7] -> Output: 0 1 2 1 2 3 3\n",
+  "prefix_sha256": "45e80fe1648841f93b739bcf285a8f7f0945af4820ae8ed1d2fe732f878039bb",
+  "input_tokens": 1121,
+  "output_tokens": 275,
+  "seconds": 12.69748309487477,
+  "hit_limit": false,
+  "seed": 20261125
+}

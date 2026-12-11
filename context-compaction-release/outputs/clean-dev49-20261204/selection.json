@@ -1,0 +1,37 @@
+{
+  "questions": 49,
+  "hop_counts": {
+    "2": 46,
+    "3": 3,
+    "4": 0
+  },
+  "selection": "All 49 candidates in the saved availability audit; no sampling, length matching, performance filtering or hop balancing.",
+  "overlap_policy": "All passages protected equally, including distractors and supports; exact title+paragraph-text hash.",
+  "prior_used_passage_overlap": 0,
+  "completed_training_passage_overlap": 0,
+  "original_training_sources": 15593,
+  "remaining_training_sources": 14704,
+  "removed_training_sources": 889,
+  "removed_training_questions": 889,
+  "remaining_training_questions": 14705,
+  "raw_train_questions_touching_dev_passages": 1275,
+  "protected_unique_passages": 665,
+  "consumed_first1500_preserved": true,
+  "raw_dataset_sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+  "prior_use_inputs": {
+    "artifacts/full-compaction-20261125/qwen-1500-20261202/data.json": "7d499f7daea8d3555755a4bffbd7b3d2d07353b7b15b93be1dc4f818998848c7",
+    "artifacts/full-compaction-20261125/qwen-1500-20261202/additional-validation/data.json": "1182c7659c5c7a45028ce2c988744c474ec30326bc98539fb8966fb1fc47d748",
+    "artifacts/hop-memory-pilot-v1/musique/panel.json": "4a8ff777f12b208e0c117e877e035b565d854d39d66cb387a4104b653a7e9dfc",
+    "artifacts/hop-memory-pilot-v2/musique/panel.json": "4a8ff777f12b208e0c117e877e035b565d854d39d66cb387a4104b653a7e9dfc",
+    "artifacts/hop-memory-expanded-20261119-v1/panel.json": "136e8dba601b161fdff73d339c837371d9a277dbc34c6457f89037c275f92211",
+    "artifacts/hop-memory-expanded-20261119-v1/pool.json": "26568831fd59a1660513aaaddbcd8106f7957c239ea43f3632f174d8255d02d2",
+    "artifacts/hop-memory-expanded-20261119-v1/question-only.jsonl": "c46b08fd4ad90967508ea0ea8e3ecc50847c2226ce05740c55128955eeb084cc",
+    "artifacts/compaction-dpo-pilot-20261121/data.json": "ef3fcd542a8633eeb0a4f41fa9838f31ac87203f1f3f22da005b7c1dd4c69729",
+    "/home/gpuworker2/slm-memory-experiments/artifacts/b4-prompt-search/manifest.json": "97695558630b2b051050f322aa7e2b5a94f5b7f7cb1423510e6cbbe1e4f1b60e",
+    "/home/gpuworker2/slm-memory-experiments/artifacts/b4-token-target-calibration/manifest.json": "2320372bbb9b1138a196e930e837fe45b747bfe7fb5f985021710d790a491393",
+    "/home/gpuworker2/slm-compaction-baselines/data/musique/musique_ans_v1.0_dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+  },
+  "availability_audit_sha256": "a70702fe901c65e114e8e89214df914592bde7075da71321dd274a70afed3bf9",
+  "role": "development",
+  "caution": "46 two-hop, 3 three-hop, zero four-hop. This panel cannot assess four-hop performance or a balanced hop mixture."
+}

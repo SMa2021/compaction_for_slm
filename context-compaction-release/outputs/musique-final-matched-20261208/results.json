@@ -1,0 +1,786 @@
+{
+  "panel": {
+    "role": "final project comparison on an audited subset of official validation",
+    "hop_counts": {
+      "2": 118,
+      "3": 22,
+      "4": 6
+    },
+    "candidates": 167,
+    "questions": 146,
+    "excluded_ids": [
+      "2hop__135336_461854",
+      "2hop__136067_160249",
+      "2hop__153573_44085",
+      "2hop__216959_204037",
+      "2hop__230022_68489",
+      "2hop__242938_18803",
+      "2hop__24648_192417",
+      "2hop__26642_66233",
+      "2hop__280451_84616",
+      "2hop__499577_617190",
+      "2hop__501624_181960",
+      "2hop__580458_139390",
+      "2hop__668407_683671",
+      "2hop__820739_250752",
+      "2hop__85713_84469",
+      "2hop__87580_7298",
+      "3hop1__67704_237521_291682",
+      "3hop1__742464_15840_36002",
+      "3hop1__800948_40769_64047",
+      "3hop2__792915_223623_162182",
+      "4hop1__749363_49925_13759_736921"
+    ],
+    "exclusions_by_artifact": {
+      "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/full-compaction-20261125/qwen-1500-20261202/data.json": [
+        "2hop__280451_84616",
+        "2hop__820739_250752",
+        "2hop__87580_7298"
+      ],
+      "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/full-compaction-20261125/qwen-1500-20261202/additional-validation/data.json": [
+        "2hop__135336_461854",
+        "2hop__153573_44085",
+        "2hop__230022_68489",
+        "2hop__242938_18803",
+        "2hop__24648_192417",
+        "2hop__26642_66233",
+        "2hop__501624_181960",
+        "2hop__668407_683671",
+        "3hop1__67704_237521_291682",
+        "3hop2__792915_223623_162182"
+      ],
+      "/home/gpuworker2/slm-retrieval-memory-20261117/artifacts/full-compaction-20261125/clean-dev49-20261204/training-data.json": [],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/diagnostic-selected-ids.json": [
+        "2hop__136067_160249",
+        "2hop__216959_204037",
+        "2hop__499577_617190",
+        "2hop__580458_139390",
+        "2hop__85713_84469",
+        "3hop1__742464_15840_36002",
+        "3hop1__800948_40769_64047",
+        "4hop1__749363_49925_13759_736921"
+      ],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/official-ratio-dev100-20261110/manifest.json": [
+        "2hop__216959_204037",
+        "2hop__580458_139390",
+        "2hop__85713_84469",
+        "3hop1__742464_15840_36002"
+      ],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/task-framed-dev100-20261110/manifest.json": [
+        "2hop__216959_204037",
+        "2hop__580458_139390",
+        "2hop__85713_84469",
+        "3hop1__742464_15840_36002"
+      ],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/experiment-b/manifest.json": [
+        "2hop__136067_160249",
+        "2hop__216959_204037",
+        "2hop__499577_617190",
+        "2hop__580458_139390",
+        "2hop__85713_84469",
+        "3hop1__742464_15840_36002",
+        "3hop1__800948_40769_64047",
+        "4hop1__749363_49925_13759_736921"
+      ],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/b4-prompt-search/manifest.json": [],
+      "/home/gpuworker2/slm-memory-experiments/artifacts/b4-token-target-calibration/manifest.json": []
+    },
+    "passage_overlap_with_official_train": 0,
+    "passage_clusters": 41,
+    "exposure": "Official validation was previously scored in broad baseline runs. Known targeted LoRA development, prompting and reader diagnostic question IDs were removed. This subset is not the official test set.",
+    "checkpoint_rule": "Within the NLL arm choose lowest dev49 final PPL among checkpoints with >=50% observed evidence reduction, before scoring this panel."
+  },
+  "data_sha256": "f5d13beee77d2b796b09992aeb42c0b5dea79cbbcad4d690521f2c256c8e4d3b",
+  "policies": {
+    "prompted": "5a86183aa3ff7804164ebb8e0f3d89d150eb721c83e5f5d1f205c7195beff9a7",
+    "nll1250": "dd59c35c63a92c2553bb65b8c68a53ddfa5fe861a00458fcaf58bc7766ac012a"
+  },
+  "summaries": {
+    "full_context": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 3.670572779671575,
+        "hop_average_ppl": 2.523678459365181,
+        "f1": 35.20474192106196,
+        "em": 23.972602739726025,
+        "mean_evidence_tokens": 2448.931506849315,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 0,
+        "mean_retrieval_tokens": 2448.931506849315,
+        "aggregate_evidence_reduction": 0.0,
+        "mean_reader_generation_tokens": 2540.7123287671234,
+        "mean_single_question_writer_and_reader_generation_tokens": 2540.7123287671234,
+        "memory_failures": 0,
+        "answer_limit_hits": 1
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 3.9208985595065715,
+          "hop_average_ppl": 2.455881249740431,
+          "f1": 39.15404578177705,
+          "em": 27.11864406779661,
+          "mean_evidence_tokens": 2414.262711864407,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 2414.262711864407,
+          "aggregate_evidence_reduction": 0.0,
+          "mean_reader_generation_tokens": 2504.423728813559,
+          "mean_single_question_writer_and_reader_generation_tokens": 2504.423728813559,
+          "memory_failures": 0,
+          "answer_limit_hits": 1
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 3.139312521475363,
+          "hop_average_ppl": 3.287693633898043,
+          "f1": 15.668859919334302,
+          "em": 9.090909090909092,
+          "mean_evidence_tokens": 2550.318181818182,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 2550.318181818182,
+          "aggregate_evidence_reduction": 0.0,
+          "mean_reader_generation_tokens": 2649.4545454545455,
+          "mean_single_question_writer_and_reader_generation_tokens": 2649.4545454545455,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 1.7791523765526311,
+          "hop_average_ppl": 1.634863302749222,
+          "f1": 29.166666666666668,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 2759,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 2759,
+          "aggregate_evidence_reduction": 0.0,
+          "mean_reader_generation_tokens": 2855.6666666666665,
+          "mean_single_question_writer_and_reader_generation_tokens": 2855.6666666666665,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "rag512": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 21.93438279132663,
+        "hop_average_ppl": 6.4734389045712835,
+        "f1": 21.077200814484573,
+        "em": 11.643835616438356,
+        "mean_evidence_tokens": 511.972602739726,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 0,
+        "mean_retrieval_tokens": 511.972602739726,
+        "aggregate_evidence_reduction": 0.7909404157250576,
+        "mean_reader_generation_tokens": 599.0753424657535,
+        "mean_single_question_writer_and_reader_generation_tokens": 599.0753424657535,
+        "memory_failures": 0,
+        "answer_limit_hits": 0
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 22.612577478374718,
+          "hop_average_ppl": 6.497270761706948,
+          "f1": 21.68926622479009,
+          "em": 11.864406779661017,
+          "mean_evidence_tokens": 511.96610169491527,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 511.96610169491527,
+          "aggregate_evidence_reduction": 0.7879410143813426,
+          "mean_reader_generation_tokens": 597.3813559322034,
+          "mean_single_question_writer_and_reader_generation_tokens": 597.3813559322034,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 21.535002750058464,
+          "hop_average_ppl": 6.716969673159475,
+          "f1": 17.987076462149776,
+          "em": 9.090909090909092,
+          "mean_evidence_tokens": 512,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.7992407364499974,
+          "mean_reader_generation_tokens": 605.3636363636364,
+          "mean_single_question_writer_and_reader_generation_tokens": 605.3636363636364,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 12.891469598160677,
+          "hop_average_ppl": 5.259464880478903,
+          "f1": 20.37037037037037,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 512,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.8144255164914824,
+          "mean_reader_generation_tokens": 609.3333333333334,
+          "mean_single_question_writer_and_reader_generation_tokens": 609.3333333333334,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "rag1024": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 10.680695059428189,
+        "hop_average_ppl": 4.4035423539296294,
+        "f1": 33.854155737717385,
+        "em": 23.28767123287671,
+        "mean_evidence_tokens": 1023.9520547945206,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 0,
+        "mean_retrieval_tokens": 1023.9520547945206,
+        "aggregate_evidence_reduction": 0.5818780345915469,
+        "mean_reader_generation_tokens": 1111.8698630136987,
+        "mean_single_question_writer_and_reader_generation_tokens": 1111.8698630136987,
+        "memory_failures": 0,
+        "answer_limit_hits": 0
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 12.271867952265046,
+          "hop_average_ppl": 4.651341203985664,
+          "f1": 34.22952283121774,
+          "em": 24.576271186440678,
+          "mean_evidence_tokens": 1023.9745762711865,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1023.9745762711865,
+          "aggregate_evidence_reduction": 0.5758644776978619,
+          "mean_reader_generation_tokens": 1110.322033898305,
+          "mean_single_question_writer_and_reader_generation_tokens": 1110.322033898305,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 5.895465149222106,
+          "hop_average_ppl": 3.9359938543366226,
+          "f1": 29.710138346501978,
+          "em": 18.181818181818183,
+          "mean_evidence_tokens": 1023.8181818181819,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1023.8181818181819,
+          "aggregate_evidence_reduction": 0.5985527652521077,
+          "mean_reader_generation_tokens": 1117.6818181818182,
+          "mean_single_question_writer_and_reader_generation_tokens": 1117.6818181818182,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 6.148634718368315,
+          "hop_average_ppl": 2.264377899358487,
+          "f1": 41.66666666666667,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 1024,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1024,
+          "aggregate_evidence_reduction": 0.6288510329829649,
+          "mean_reader_generation_tokens": 1121,
+          "mean_single_question_writer_and_reader_generation_tokens": 1121,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "prompted_memory_rag512": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 8.585969088239807,
+        "hop_average_ppl": 3.934155119957387,
+        "f1": 31.946316366219428,
+        "em": 21.91780821917808,
+        "mean_evidence_tokens": 1213.9931506849316,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 702.0205479452055,
+        "mean_retrieval_tokens": 511.972602739726,
+        "aggregate_evidence_reduction": 0.5042763967511691,
+        "mean_reader_generation_tokens": 1303.0342465753424,
+        "mean_single_question_writer_and_reader_generation_tokens": 4707.253424657534,
+        "memory_failures": 3,
+        "answer_limit_hits": 0
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 8.471320089575624,
+          "hop_average_ppl": 3.7137135558253376,
+          "f1": 35.417846748355224,
+          "em": 25.423728813559322,
+          "mean_evidence_tokens": 1196.7966101694915,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 684.8305084745763,
+          "mean_retrieval_tokens": 511.96610169491527,
+          "aggregate_evidence_reduction": 0.5042807047103548,
+          "mean_reader_generation_tokens": 1283.8050847457628,
+          "mean_single_question_writer_and_reader_generation_tokens": 4676.093220338983,
+          "memory_failures": 3,
+          "answer_limit_hits": 0
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 10.377974903907168,
+          "hop_average_ppl": 5.975803891391762,
+          "f1": 14.084376052823647,
+          "em": 4.545454545454546,
+          "mean_evidence_tokens": 1268.1363636363637,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 756.1363636363636,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.5027536671003618,
+          "mean_reader_generation_tokens": 1365.7272727272727,
+          "mean_single_question_writer_and_reader_generation_tokens": 4757.181818181818,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 5.581561750951806,
+          "hop_average_ppl": 2.6405892319356568,
+          "f1": 29.166666666666668,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 1353.6666666666667,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 841.6666666666666,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.5093632958801498,
+          "mean_reader_generation_tokens": 1451.3333333333333,
+          "mean_single_question_writer_and_reader_generation_tokens": 5137,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "nll1250_memory_rag512": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 7.671685877446367,
+        "hop_average_ppl": 3.8142811565403107,
+        "f1": 33.41853761188187,
+        "em": 23.972602739726025,
+        "mean_evidence_tokens": 1178.150684931507,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 666.1780821917808,
+        "mean_retrieval_tokens": 511.972602739726,
+        "aggregate_evidence_reduction": 0.5189123576398988,
+        "mean_reader_generation_tokens": 1269.86301369863,
+        "mean_single_question_writer_and_reader_generation_tokens": 4638.239726027397,
+        "memory_failures": 3,
+        "answer_limit_hits": 1
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 8.123382073562903,
+          "hop_average_ppl": 3.762712614672097,
+          "f1": 35.77644107305124,
+          "em": 25.423728813559322,
+          "mean_evidence_tokens": 1149.9237288135594,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 637.957627118644,
+          "mean_retrieval_tokens": 511.96610169491527,
+          "aggregate_evidence_reduction": 0.5236956926176711,
+          "mean_reader_generation_tokens": 1240.6525423728813,
+          "mean_single_question_writer_and_reader_generation_tokens": 4586.067796610169,
+          "memory_failures": 3,
+          "answer_limit_hits": 1
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 7.269780006118714,
+          "hop_average_ppl": 4.792783812776746,
+          "f1": 25.340292941577523,
+          "em": 18.181818181818183,
+          "mean_evidence_tokens": 1234.8636363636363,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 722.8636363636364,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.5158001675370274,
+          "mean_reader_generation_tokens": 1330.1818181818182,
+          "mean_single_question_writer_and_reader_generation_tokens": 4688.363636363636,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 3.0334706430366865,
+          "hop_average_ppl": 2.157908575979173,
+          "f1": 16.666666666666664,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 1525.3333333333333,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 1013.3333333333334,
+          "mean_retrieval_tokens": 512,
+          "aggregate_evidence_reduction": 0.44714268454754136,
+          "mean_reader_generation_tokens": 1623.1666666666667,
+          "mean_single_question_writer_and_reader_generation_tokens": 5480.5,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "rag_matched_prompted": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 9.10793144910076,
+        "hop_average_ppl": 3.9960600893289535,
+        "f1": 31.573966368486918,
+        "em": 20.54794520547945,
+        "mean_evidence_tokens": 1213.7808219178082,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 0,
+        "mean_retrieval_tokens": 1213.7808219178082,
+        "aggregate_evidence_reduction": 0.5043630993667912,
+        "mean_reader_generation_tokens": 1300.7465753424658,
+        "mean_single_question_writer_and_reader_generation_tokens": 1300.7465753424658,
+        "memory_failures": 0,
+        "answer_limit_hits": 0
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 10.423167019048961,
+          "hop_average_ppl": 4.16148897054008,
+          "f1": 32.887042336194874,
+          "em": 22.033898305084744,
+          "mean_evidence_tokens": 1196.5338983050847,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1196.5338983050847,
+          "aggregate_evidence_reduction": 0.504389521312258,
+          "mean_reader_generation_tokens": 1282.1694915254238,
+          "mean_single_question_writer_and_reader_generation_tokens": 1282.1694915254238,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 5.567285474631584,
+          "hop_average_ppl": 3.900479171419344,
+          "f1": 21.778549733095186,
+          "em": 13.636363636363635,
+          "mean_evidence_tokens": 1268.1363636363637,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1268.1363636363637,
+          "aggregate_evidence_reduction": 0.5027536671003618,
+          "mean_reader_generation_tokens": 1359.5,
+          "mean_single_question_writer_and_reader_generation_tokens": 1359.5,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 3.9011605341046747,
+          "hop_average_ppl": 1.9666225122291003,
+          "f1": 41.66666666666667,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 1353.6666666666667,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1353.6666666666667,
+          "aggregate_evidence_reduction": 0.5093632958801498,
+          "mean_reader_generation_tokens": 1450.6666666666667,
+          "mean_single_question_writer_and_reader_generation_tokens": 1450.6666666666667,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    },
+    "rag_matched_nll1250": {
+      "all": {
+        "questions": 146,
+        "final_answer_ppl": 8.806190283886231,
+        "hop_average_ppl": 3.914462639069504,
+        "f1": 32.23925390813553,
+        "em": 22.602739726027394,
+        "mean_evidence_tokens": 1178.123287671233,
+        "mean_source_tokens": 2448.931506849315,
+        "mean_memory_tokens": 0,
+        "mean_retrieval_tokens": 1178.123287671233,
+        "aggregate_evidence_reduction": 0.5189235450741727,
+        "mean_reader_generation_tokens": 1268.8082191780823,
+        "mean_single_question_writer_and_reader_generation_tokens": 1268.8082191780823,
+        "memory_failures": 0,
+        "answer_limit_hits": 1
+      },
+      "by_hop": {
+        "2": {
+          "questions": 118,
+          "final_answer_ppl": 9.956142964278666,
+          "hop_average_ppl": 4.074706664666972,
+          "f1": 32.9064551408341,
+          "em": 22.88135593220339,
+          "mean_evidence_tokens": 1149.906779661017,
+          "mean_source_tokens": 2414.262711864407,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1149.906779661017,
+          "aggregate_evidence_reduction": 0.5237027130436003,
+          "mean_reader_generation_tokens": 1240.084745762712,
+          "mean_single_question_writer_and_reader_generation_tokens": 1240.084745762712,
+          "memory_failures": 0,
+          "answer_limit_hits": 1
+        },
+        "3": {
+          "questions": 22,
+          "final_answer_ppl": 4.99827443098448,
+          "hop_average_ppl": 3.7067474571970216,
+          "f1": 29.498607453152907,
+          "em": 22.727272727272727,
+          "mean_evidence_tokens": 1234.7727272727273,
+          "mean_source_tokens": 2550.318181818182,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1234.7727272727273,
+          "aggregate_evidence_reduction": 0.5158358137130838,
+          "mean_reader_generation_tokens": 1326.4545454545455,
+          "mean_single_question_writer_and_reader_generation_tokens": 1326.4545454545455,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        },
+        "4": {
+          "questions": 6,
+          "final_answer_ppl": 6.286039795843468,
+          "hop_average_ppl": 2.171800044128213,
+          "f1": 29.166666666666668,
+          "em": 16.666666666666664,
+          "mean_evidence_tokens": 1525.3333333333333,
+          "mean_source_tokens": 2759,
+          "mean_memory_tokens": 0,
+          "mean_retrieval_tokens": 1525.3333333333333,
+          "aggregate_evidence_reduction": 0.44714268454754136,
+          "mean_reader_generation_tokens": 1622.3333333333333,
+          "mean_single_question_writer_and_reader_generation_tokens": 1622.3333333333333,
+          "memory_failures": 0,
+          "answer_limit_hits": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "nll1250_memory_rag512_minus_prompted_memory_rag512": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": -0.1125929768255814,
+        "cluster_bootstrap_95pct": [
+          -0.2125314153141458,
+          0.07979706246318213
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": -0.03094392834800066,
+        "cluster_bootstrap_95pct": [
+          -0.07536776061404177,
+          0.05226127216503161
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": 1.4722212456624362,
+        "cluster_bootstrap_95pct": [
+          -6.225038402457757,
+          6.228453288335261
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": -35.842465753424655,
+        "cluster_bootstrap_95pct": [
+          -72.325,
+          52.486111111111114
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 0.8935142671261499
+    },
+    "nll1250_memory_rag512_minus_rag_matched_nll1250": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": -0.13791852281725706,
+        "cluster_bootstrap_95pct": [
+          -0.5992008493146711,
+          0.10264467027307657
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": -0.025925841643863367,
+        "cluster_bootstrap_95pct": [
+          -0.30037566526289056,
+          0.11128378163043288
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": 1.179283703746337,
+        "cluster_bootstrap_95pct": [
+          -5.218730966213383,
+          14.061292596394862
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": 0.0273972602739726,
+        "cluster_bootstrap_95pct": [
+          0.0,
+          0.0546875
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 0.8711696693045794
+    },
+    "nll1250_memory_rag512_minus_full_context": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": 0.7371886720748084,
+        "cluster_bootstrap_95pct": [
+          0.48936414697657243,
+          1.07320733394106
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": 0.4130346781503521,
+        "cluster_bootstrap_95pct": [
+          0.28593838863576587,
+          0.6008082272959218
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": -1.786204309180095,
+        "cluster_bootstrap_95pct": [
+          -12.308150138300006,
+          6.333898264101837
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": -1270.7808219178082,
+        "cluster_bootstrap_95pct": [
+          -1449.3118279569892,
+          -1168.907894736842
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 2.0900514273777167
+    },
+    "nll1250_memory_rag512_minus_rag1024": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": -0.33090151916649924,
+        "cluster_bootstrap_95pct": [
+          -0.8159213274703849,
+          -0.013709603257351162
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": -0.14365707602369382,
+        "cluster_bootstrap_95pct": [
+          -0.4485801920515919,
+          0.027364668785746886
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": -0.43561812583551707,
+        "cluster_bootstrap_95pct": [
+          -8.195011337868483,
+          10.910694244027576
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": 154.1986301369863,
+        "cluster_bootstrap_95pct": [
+          74.73255813953489,
+          233.5064935064935
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 0.7182759019671036
+    },
+    "prompted_memory_rag512_minus_rag_matched_prompted": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": -0.059016252179684404,
+        "cluster_bootstrap_95pct": [
+          -0.6647656446462211,
+          0.21154345431873015
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": -0.015612748259202813,
+        "cluster_bootstrap_95pct": [
+          -0.3390707905246476,
+          0.12286370564447331
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": 0.3723499977325121,
+        "cluster_bootstrap_95pct": [
+          -6.353382318766119,
+          12.974683544303797
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": 0.21232876712328766,
+        "cluster_bootstrap_95pct": [
+          0.012048192771084338,
+          0.32432432432432434
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 0.9426914482417972
+    },
+    "prompted_memory_rag512_minus_full_context": {
+      "questions": 146,
+      "passage_clusters": 41,
+      "uncertainty_note": "Connected full-passage clusters resampled. Shared passages can leave few independent clusters; do not treat a narrow interval as proof of generalization.",
+      "final_nll": {
+        "left_minus_right": 0.84978164890039,
+        "cluster_bootstrap_95pct": [
+          0.5405236470026605,
+          1.1089430908545186
+        ]
+      },
+      "hop_nll": {
+        "left_minus_right": 0.44397860649835286,
+        "cluster_bootstrap_95pct": [
+          0.31338404632424205,
+          0.5818292697558639
+        ]
+      },
+      "f1_points": {
+        "left_minus_right": -3.258425554842531,
+        "cluster_bootstrap_95pct": [
+          -11.518198885414225,
+          6.700191820673749
+        ]
+      },
+      "evidence_tokens": {
+        "left_minus_right": -1234.9383561643835,
+        "cluster_bootstrap_95pct": [
+          -1451.0,
+          -1133.923076923077
+        ]
+      },
+      "final_ppl_ratio_left_over_right": 2.3391360432330233
+    }
+  },
+  "case_rows": 1022,
+  "seconds": 12860.550700451247,
+  "api_calls": 0,
+  "training_updates": 0
+}

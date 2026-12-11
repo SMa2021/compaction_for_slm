@@ -1,0 +1,19 @@
+{
+  "pairs": 494,
+  "median_cost_gap": 0.166471901059054,
+  "raw_cap": 2.0,
+  "normalizer": 1.0557513972595112,
+  "maximum_weight": 1.8943853687445187,
+  "quantiles": {
+    "0.1": 0.01238292210622749,
+    "0.25": 0.0375121923272248,
+    "0.5": 0.1661435547600874,
+    "0.75": 0.4372029055585841,
+    "0.9": 1.051195837443021
+  },
+  "formula": "min(abs(adjusted_cost_A-adjusted_cost_B)/median_training_gap,2)/fixed_training_normalizer",
+  "batch_reweighting": "Mean weighted losses over pair count; never divide by the batch sum of weights.",
+  "filter": "Retain the existing adjusted-gap <= 0.001 rejection; no additional hard filter.",
+  "calibration_scope": "Accepted NLL training pairs from sources 1..500 only; no validation outcomes.",
+  "input_labels_sha256": "c77de8b320cf43ddcbb9ec8cefa9123c46c36bfb0c89216b76426996b271c457"
+}

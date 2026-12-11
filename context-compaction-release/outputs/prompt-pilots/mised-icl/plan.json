@@ -1,0 +1,1390 @@
+{
+  "split": "train",
+  "evaluation_24": [
+    "education24",
+    "IS1001b",
+    "TS3012b",
+    "Bed011",
+    "Bro018",
+    "education2",
+    "ES2002c",
+    "IS1004a",
+    "ES2003d",
+    "TS3012a",
+    "Bdb001",
+    "Bro028",
+    "TS3007b",
+    "Bed012",
+    "TS3007d",
+    "ES2005c",
+    "covid10",
+    "Bro026",
+    "education19",
+    "ES2014d",
+    "Bro025",
+    "Bmr027",
+    "education15",
+    "ES2005b"
+  ],
+  "demonstrations": [
+    "IS1005a",
+    "ES2012d"
+  ],
+  "panel_change": "Replace demonstration ES2012d with previous demonstration IS1004a; retain other 23.",
+  "conditions": [
+    "zero_shot_matched",
+    "Q_Q_stronger_first",
+    "Q_Q_bad_first",
+    "T_T_stronger_first",
+    "T_T_bad_first",
+    "Q_T_stronger_first",
+    "Q_T_bad_first",
+    "T_Q_stronger_first",
+    "T_Q_bad_first",
+    "QT_QT_stronger_first",
+    "QT_QT_bad_first",
+    "full",
+    "cached_original_B"
+  ],
+  "expected_memories": 264,
+  "expected_predictions": 6084,
+  "expected_likelihoods": 6552,
+  "questions": 468,
+  "verified_questions": 9,
+  "max_compressor": {
+    "condition": "QT_QT_stronger_first",
+    "meeting_id": "covid10",
+    "input_tokens": 37500
+  },
+  "input_guard": 40960,
+  "token_counts": [
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "education24",
+      "input_tokens": 21252
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "IS1001b",
+      "input_tokens": 10829
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "TS3012b",
+      "input_tokens": 19023
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bed011",
+      "input_tokens": 17330
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bro018",
+      "input_tokens": 17508
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "education2",
+      "input_tokens": 13569
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "ES2002c",
+      "input_tokens": 14841
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "IS1004a",
+      "input_tokens": 2622
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "ES2003d",
+      "input_tokens": 11912
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "TS3012a",
+      "input_tokens": 4070
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bdb001",
+      "input_tokens": 19345
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bro028",
+      "input_tokens": 17346
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "TS3007b",
+      "input_tokens": 12466
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bed012",
+      "input_tokens": 13450
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "TS3007d",
+      "input_tokens": 20278
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "ES2005c",
+      "input_tokens": 15458
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "covid10",
+      "input_tokens": 24418
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bro026",
+      "input_tokens": 17467
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "education19",
+      "input_tokens": 11410
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "ES2014d",
+      "input_tokens": 16323
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bro025",
+      "input_tokens": 11363
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "Bmr027",
+      "input_tokens": 22788
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "education15",
+      "input_tokens": 12784
+    },
+    {
+      "condition": "zero_shot_matched",
+      "meeting_id": "ES2005b",
+      "input_tokens": 13017
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "education24",
+      "input_tokens": 32533
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 22110
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30304
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28611
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28789
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "education2",
+      "input_tokens": 24850
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 26122
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13903
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 23193
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15351
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30626
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28627
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23747
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24731
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31559
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26739
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35699
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28748
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "education19",
+      "input_tokens": 22691
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27604
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22644
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 34069
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "education15",
+      "input_tokens": 24065
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24298
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "education24",
+      "input_tokens": 32533
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 22110
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30304
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28611
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28789
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "education2",
+      "input_tokens": 24850
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 26122
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13903
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 23193
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15351
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30626
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28627
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23747
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24731
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31559
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26739
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35699
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28748
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "education19",
+      "input_tokens": 22691
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27604
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22644
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 34069
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "education15",
+      "input_tokens": 24065
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24298
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "education24",
+      "input_tokens": 32221
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 21798
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 29992
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28299
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28477
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "education2",
+      "input_tokens": 24538
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 25810
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13591
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 22881
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15039
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30314
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28315
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23435
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24419
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31247
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26427
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35387
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28436
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "education19",
+      "input_tokens": 22379
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27292
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22332
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 33757
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "education15",
+      "input_tokens": 23753
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 23986
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "education24",
+      "input_tokens": 32221
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 21798
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 29992
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28299
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28477
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "education2",
+      "input_tokens": 24538
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 25810
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13591
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 22881
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15039
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30314
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28315
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23435
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24419
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31247
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26427
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35387
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28436
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "education19",
+      "input_tokens": 22379
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27292
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22332
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 33757
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "education15",
+      "input_tokens": 23753
+    },
+    {
+      "condition": "T_T_bad_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 23986
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "education24",
+      "input_tokens": 32281
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 21858
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30052
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28359
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28537
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "education2",
+      "input_tokens": 24598
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 25870
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13651
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 22941
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15099
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30374
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28375
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23495
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24479
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31307
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26487
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35447
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28496
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "education19",
+      "input_tokens": 22439
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27352
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22392
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 33817
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "education15",
+      "input_tokens": 23813
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24046
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "education24",
+      "input_tokens": 32281
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 21858
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30052
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28359
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28537
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "education2",
+      "input_tokens": 24598
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 25870
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13651
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 22941
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15099
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30374
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28375
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23495
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24479
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31307
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26487
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35447
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28496
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "education19",
+      "input_tokens": 22439
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27352
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22392
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 33817
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "education15",
+      "input_tokens": 23813
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24046
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "education24",
+      "input_tokens": 32473
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 22050
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30244
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28551
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28729
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "education2",
+      "input_tokens": 24790
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 26062
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13843
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 23133
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15291
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30566
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28567
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23687
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24671
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31499
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26679
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35639
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28688
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "education19",
+      "input_tokens": 22631
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27544
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22584
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 34009
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "education15",
+      "input_tokens": 24005
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24238
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "education24",
+      "input_tokens": 32473
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 22050
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 30244
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 28551
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 28729
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "education2",
+      "input_tokens": 24790
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 26062
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 13843
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 23133
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 15291
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 30566
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 28567
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 23687
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 24671
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 31499
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 26679
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "covid10",
+      "input_tokens": 35639
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 28688
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "education19",
+      "input_tokens": 22631
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 27544
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 22584
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 34009
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "education15",
+      "input_tokens": 24005
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 24238
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "education24",
+      "input_tokens": 34334
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 23911
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 32105
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 30412
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 30590
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "education2",
+      "input_tokens": 26651
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 27923
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 15704
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 24994
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 17152
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 32427
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 30428
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 25548
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 26532
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 33360
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 28540
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "covid10",
+      "input_tokens": 37500
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 30549
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "education19",
+      "input_tokens": 24492
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 29405
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 24445
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 35870
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "education15",
+      "input_tokens": 25866
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 26099
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "education24",
+      "input_tokens": 34334
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "IS1001b",
+      "input_tokens": 23911
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "TS3012b",
+      "input_tokens": 32105
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bed011",
+      "input_tokens": 30412
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bro018",
+      "input_tokens": 30590
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "education2",
+      "input_tokens": 26651
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "ES2002c",
+      "input_tokens": 27923
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "IS1004a",
+      "input_tokens": 15704
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "ES2003d",
+      "input_tokens": 24994
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "TS3012a",
+      "input_tokens": 17152
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bdb001",
+      "input_tokens": 32427
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bro028",
+      "input_tokens": 30428
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "TS3007b",
+      "input_tokens": 25548
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bed012",
+      "input_tokens": 26532
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "TS3007d",
+      "input_tokens": 33360
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "ES2005c",
+      "input_tokens": 28540
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "covid10",
+      "input_tokens": 37500
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bro026",
+      "input_tokens": 30549
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "education19",
+      "input_tokens": 24492
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "ES2014d",
+      "input_tokens": 29405
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bro025",
+      "input_tokens": 24445
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "Bmr027",
+      "input_tokens": 35870
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "education15",
+      "input_tokens": 25866
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "meeting_id": "ES2005b",
+      "input_tokens": 26099
+    }
+  ],
+  "scope": [
+    "Exploratory previously inspected train-pilot meetings; not validation/test.",
+    "IS1005a is relatively stronger, not an established clean positive.",
+    "Reference NLL is wording-sensitive; verified targets are a selected diagnostic subset.",
+    "Gold preceding dialogue retained identically in all reader conditions.",
+    "2048-token retained summaries; natural over-budget output is recorded before clipping.",
+    "OpenAI API review is deferred; no agent correctness metric is computed here."
+  ]
+}

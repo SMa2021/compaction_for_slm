@@ -1,0 +1,9 @@
+{
+  "text": "Objective: Find the lexicographically smallest sequence of nodes $a_1, a_2, \\ldots, a_n$ Bob can record while wandering through a connected graph starting from node 1.\n\nInput Format:\n- First line: two positive integers $n$ and $m$ ($1 \\leq n, m \\leq 10^5$), representing the number of nodes and bidirectional edges.\n- Next $m$ lines: two integers $u_i$ and $v_i$ ($1 \\leq u_i, v_i \\leq n$) representing edges connecting nodes $u_i$ and $v_i$.\n- Constraints: The graph is guaranteed to be connected; multiple edges and self-loops are allowed.\n\nOutput Format:\n- A single line containing the sequence $a_1, a_2, \\ldots, a_n$ representing the lexicographically smallest recorded node sequence.\n\nEdge Cases:\n- Graph contains multiple edges between the same nodes.\n- Graph contains self-loops.\n- $n=1$.\n\nExamples:\nInput:\n3 2\n1 2\n1 3\nOutput:\n1 2 3\n\nInput:\n5 5\n1 4\n3 4\n5 4\n3 2\n1 5\nOutput:\n1 4 3 2 5\n\nInput:\n10 10\n1 4\n6 8\n2 5\n3 7\n9 4\n5 6\n3 4\n8 10\n8 9\n1 10\nOutput:\n1 4 3 7 9 8 6 5 2 10\n",
+  "prefix_sha256": "c675d4f5e5f41f865074a2c3dcf9e22f2097e8070ad6c553c1599cc5b1ae1a8a",
+  "input_tokens": 806,
+  "output_tokens": 371,
+  "seconds": 10.753059627022594,
+  "hit_limit": false,
+  "seed": 20261125
+}

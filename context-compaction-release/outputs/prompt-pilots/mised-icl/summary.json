@@ -1,0 +1,160 @@
+{
+  "complete": true,
+  "prediction_count": 6084,
+  "likelihood_count": 6552,
+  "expected_predictions": 6084,
+  "expected_likelihoods": 6552,
+  "conditions": [
+    {
+      "condition": "zero_shot_matched",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2705177593938087,
+      "meeting_macro_f1": 0.2699560225136745,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7257692321602387,
+      "reference_token_nll": 1.7664962605144168,
+      "verified_four_wordings_mean_nll": 2.1254374163690035
+    },
+    {
+      "condition": "Q_Q_stronger_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.265723269819257,
+      "meeting_macro_f1": 0.2662338760466072,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7514937571132814,
+      "reference_token_nll": 1.7913235529495566,
+      "verified_four_wordings_mean_nll": 2.198208097788101
+    },
+    {
+      "condition": "Q_Q_bad_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2740988496050581,
+      "meeting_macro_f1": 0.2749363041078818,
+      "answer_limit_hits": 1,
+      "reference_nll": 1.735935432064489,
+      "reference_token_nll": 1.7780953242715605,
+      "verified_four_wordings_mean_nll": 2.3919891613707414
+    },
+    {
+      "condition": "T_T_stronger_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2704157862406409,
+      "meeting_macro_f1": 0.27097664938803495,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7288813049340885,
+      "reference_token_nll": 1.7674976292874,
+      "verified_four_wordings_mean_nll": 2.0840735202604983
+    },
+    {
+      "condition": "T_T_bad_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.27396237409051677,
+      "meeting_macro_f1": 0.2732478043997388,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.750339792748196,
+      "reference_token_nll": 1.7908391229470817,
+      "verified_four_wordings_mean_nll": 2.2610609221296705
+    },
+    {
+      "condition": "Q_T_stronger_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2675060334493808,
+      "meeting_macro_f1": 0.26771299930492676,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7466824499416511,
+      "reference_token_nll": 1.7853658236349903,
+      "verified_four_wordings_mean_nll": 2.373881639898018
+    },
+    {
+      "condition": "Q_T_bad_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2687319058372618,
+      "meeting_macro_f1": 0.26826706368597647,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7616881061034488,
+      "reference_token_nll": 1.8097747315263681,
+      "verified_four_wordings_mean_nll": 2.1765941644858997
+    },
+    {
+      "condition": "T_Q_stronger_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2698192602790501,
+      "meeting_macro_f1": 0.2692116491714501,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7350718530776592,
+      "reference_token_nll": 1.776419518554277,
+      "verified_four_wordings_mean_nll": 2.3848177028335615
+    },
+    {
+      "condition": "T_Q_bad_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2744891176291949,
+      "meeting_macro_f1": 0.2751979916927354,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.7312545499010075,
+      "reference_token_nll": 1.7731386984692037,
+      "verified_four_wordings_mean_nll": 2.2004759952040804
+    },
+    {
+      "condition": "QT_QT_stronger_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.26782182005492067,
+      "meeting_macro_f1": 0.2676052561236931,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.722674494312536,
+      "reference_token_nll": 1.7636400603944706,
+      "verified_four_wordings_mean_nll": 2.151111628567831
+    },
+    {
+      "condition": "QT_QT_bad_first",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2768313754217918,
+      "meeting_macro_f1": 0.2775064759414684,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.740217488101608,
+      "reference_token_nll": 1.7812907926270232,
+      "verified_four_wordings_mean_nll": 2.390995567930367
+    },
+    {
+      "condition": "full",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.29804884604571796,
+      "meeting_macro_f1": 0.29875952672715766,
+      "answer_limit_hits": 1,
+      "reference_nll": 1.4076201878885617,
+      "reference_token_nll": 1.3919725862797496,
+      "verified_four_wordings_mean_nll": 1.9716045761576164
+    },
+    {
+      "condition": "cached_original_B",
+      "predictions": 468,
+      "reference_likelihoods": 468,
+      "f1": 0.2700745737089084,
+      "meeting_macro_f1": 0.27117918982034633,
+      "answer_limit_hits": 0,
+      "reference_nll": 1.710077096714423,
+      "reference_token_nll": 1.7486396968743554,
+      "verified_four_wordings_mean_nll": 2.246142058193014
+    }
+  ],
+  "scope": [
+    "Exploratory previously inspected train-pilot meetings; not validation/test.",
+    "IS1005a is relatively stronger, not an established clean positive.",
+    "Reference NLL is wording-sensitive; verified targets are a selected diagnostic subset.",
+    "Gold preceding dialogue retained identically in all reader conditions.",
+    "2048-token retained summaries; natural over-budget output is recorded before clipping.",
+    "OpenAI API review is deferred; no agent correctness metric is computed here."
+  ]
+}

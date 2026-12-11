@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "quantization": "nf4",
+  "compute_dtype": "bfloat16",
+  "max_input_tokens": 16384,
+  "context_budget": 1024,
+  "max_answer_tokens": 64,
+  "max_summary_tokens": 1024,
+  "seed": 42
+}

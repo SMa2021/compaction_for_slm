@@ -1,0 +1,7 @@
+{
+  "policies": {
+    "prompted": "5a86183aa3ff7804164ebb8e0f3d89d150eb721c83e5f5d1f205c7195beff9a7",
+    "nll1250": "dd59c35c63a92c2553bb65b8c68a53ddfa5fe861a00458fcaf58bc7766ac012a"
+  },
+  "zero_adapter_matches_base": true
+}
